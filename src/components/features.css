@@ -1,0 +1,772 @@
+/* Live-data features: daily reminder, Islamic calendar, zakaat calculator. */
+
+/* One screen tall, under the sticky header. */
+.screen {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 901px) {
+  .screen {
+    height: calc(100svh - var(--header-h));
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skeleton-lines {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.skeleton-lines span {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(32, 73, 55, 0.08), rgba(32, 73, 55, 0.16), rgba(32, 73, 55, 0.08));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-lines span:nth-child(2) {
+  width: 85%;
+}
+.skeleton-lines span:nth-child(3) {
+  width: 65%;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Daily reminder (home) ---------- */
+.daily {
+  background: var(--pal-white);
+  padding-top: clamp(18px, 4svh, 56px);
+  padding-bottom: clamp(18px, 4svh, 56px);
+}
+.daily-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.daily .sectionhead {
+  margin-bottom: clamp(14px, 2.6svh, 32px);
+}
+.daily-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) 1.25fr 1fr;
+  gap: 18px;
+}
+.daily-today {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2svh, 14px);
+  padding: clamp(18px, 3svh, 30px);
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--forest-green), #142d20);
+  border: 1px solid rgba(176, 144, 81, 0.35);
+  color: var(--pal-white);
+  overflow: auto;
+}
+.daily-today .kicker {
+  color: var(--antique-gold) !important;
+}
+.daily-greg {
+  margin: 0;
+  font-size: 13px;
+  color: var(--warm-cream);
+}
+.daily-hijri {
+  margin: 0;
+  font-size: clamp(26px, 4.4svh, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.daily-hijri-year {
+  margin: -4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--antique-gold);
+}
+.daily-count,
+.cal-count {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.8svh, 18px) 0;
+  border-top: 1px solid rgba(176, 144, 81, 0.35);
+  border-bottom: 1px solid rgba(176, 144, 81, 0.35);
+}
+.daily-count small,
+.cal-count small,
+.daily-next small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+.daily-count strong,
+.cal-count strong {
+  font-size: clamp(40px, 8svh, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--pal-white);
+}
+.daily-count span,
+.cal-count span {
+  font-size: 12px;
+  color: var(--warm-cream);
+}
+.daily-next {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.daily-next b {
+  font-size: 15px;
+}
+.daily-next span {
+  font-size: 12px;
+  color: var(--warm-cream);
+}
+.daily-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.daily-links .btn {
+  padding: 10px 15px;
+  font-size: 12px;
+}
+.daily-today .btn-outline {
+  border-color: var(--warm-cream) !important;
+  color: var(--pal-white) !important;
+}
+.daily-today .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.daily-card {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 3svh, 30px);
+  border-radius: 22px;
+  background: var(--warm-cream);
+  border: 1px solid rgba(176, 144, 81, 0.35);
+}
+.daily-hadith {
+  background: #f6f1e6;
+}
+.daily-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(10px, 2svh, 20px);
+}
+.daily-tag {
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: var(--pal-red);
+  color: var(--pal-white);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.daily-ref {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+.daily-card-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+.daily-arabic {
+  margin: 0 0 clamp(10px, 2svh, 18px);
+  font-family: var(--font-arabic), "Amiri", serif;
+  font-size: clamp(22px, 3.6svh, 32px);
+  line-height: 1.9;
+  color: var(--forest-green);
+}
+.daily-translation {
+  margin: 0;
+  font-size: clamp(14px, 1.9svh, 16px);
+  line-height: 1.75;
+  color: #2f332f;
+}
+.daily-source {
+  margin: 12px 0 0;
+  font-size: 10px;
+  color: #6b6a63;
+}
+
+/* ---------- Tool pages (calendar, zakaat) ---------- */
+.tool-page {
+  background: var(--warm-cream);
+  padding: clamp(14px, 3svh, 36px) 22px;
+  justify-content: flex-start;
+}
+.tool-page > * {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.tool-head {
+  margin-bottom: clamp(10px, 2svh, 22px);
+}
+.tool-head h1,
+.zk-head h1 {
+  margin: 6px 0 0;
+  font-size: clamp(28px, 5svh, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--forest-green);
+}
+
+/* ---------- Islamic calendar ---------- */
+.cal-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.42fr) 1fr;
+  gap: 18px;
+}
+.cal-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.6svh, 16px);
+  padding: clamp(16px, 2.6svh, 26px);
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--forest-green), #142d20);
+  border: 1px solid rgba(176, 144, 81, 0.35);
+  color: var(--pal-white);
+}
+.cal-count {
+  border-top: 0;
+  padding-top: 0;
+}
+.cal-side-title {
+  margin: 0;
+  font-size: 13px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--antique-gold) !important;
+}
+.cal-events {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.cal-events button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(6px, 1.1svh, 10px) 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(176, 144, 81, 0.25);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.cal-events button:hover b {
+  color: var(--antique-gold);
+}
+.cal-events b,
+.cal-events small {
+  display: block;
+}
+.cal-events b {
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.cal-events small {
+  font-size: 11px;
+  color: var(--warm-cream);
+}
+.cal-events time {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--antique-gold);
+}
+.cal-sighting {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--warm-cream);
+}
+.cal-month {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.4svh, 26px);
+  border-radius: 22px;
+  background: var(--pal-white);
+  border-top: 3px solid var(--pal-red);
+  box-shadow: 0 8px 22px rgba(32, 73, 55, 0.1);
+}
+.cal-empty {
+  justify-content: center;
+}
+.cal-empty p {
+  margin: 0;
+}
+.cal-month-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.cal-month-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 4svh, 34px);
+}
+.cal-month-head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #56534b;
+}
+.cal-turn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--antique-gold);
+  border-radius: 50%;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--forest-green);
+  transition: 0.2s;
+}
+.cal-turn:hover {
+  background: var(--forest-green);
+  color: var(--pal-white);
+}
+.cal-turn:disabled {
+  visibility: hidden;
+}
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 0.6svh, 6px);
+}
+.cal-weekdays {
+  margin: clamp(8px, 1.6svh, 16px) 0 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6a63;
+}
+.cal-grid {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cal-grid li {
+  min-height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid rgba(32, 73, 55, 0.12);
+  background: #fbf9f4;
+  line-height: 1;
+}
+.cal-grid b {
+  font-size: clamp(15px, 2.6svh, 22px);
+  color: var(--forest-green);
+}
+.cal-grid small {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #6b6a63;
+  white-space: nowrap;
+}
+.cal-grid .is-occasion {
+  border-color: var(--antique-gold);
+  background: rgba(176, 144, 81, 0.18);
+}
+.cal-grid .is-today {
+  border-color: var(--pal-red);
+  background: var(--pal-red);
+}
+.cal-grid .is-today b,
+.cal-grid .is-today small {
+  color: var(--pal-white);
+}
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #56534b;
+}
+.cal-key {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+.cal-key:first-child {
+  margin-left: 0;
+}
+.cal-key-today {
+  background: var(--pal-red);
+}
+.cal-key-occasion {
+  background: rgba(176, 144, 81, 0.35);
+  border: 1px solid var(--antique-gold);
+}
+.cal-credit {
+  margin-left: auto;
+  color: #6b6a63;
+}
+
+/* ---------- Zakaat calculator ---------- */
+.zk-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 0.55fr);
+  gap: 18px;
+}
+.zk-form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(16px, 3svh, 34px);
+  border-radius: 22px;
+  background: var(--pal-white);
+  border-top: 3px solid var(--pal-red);
+  box-shadow: 0 8px 22px rgba(32, 73, 55, 0.1);
+  overflow-y: auto;
+}
+.zk-head p {
+  margin: 8px 0 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #56534b;
+}
+.zk-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2svh, 18px) 20px;
+  margin-top: clamp(14px, 3svh, 28px);
+}
+.zk-wide {
+  grid-column: 1 / -1;
+}
+.zk-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest-green);
+}
+.zk-input {
+  display: flex;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(32, 73, 55, 0.22);
+  border-radius: 10px;
+  background: var(--pal-white);
+  transition: 0.2s;
+}
+.zk-input:focus-within {
+  border-color: var(--pal-green);
+  box-shadow: 0 0 0 3px rgba(0, 150, 57, 0.15);
+}
+.zk-input > span {
+  flex: none;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--warm-cream);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--forest-green);
+}
+.zk-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  appearance: textfield;
+}
+.zk-input input::-webkit-inner-spin-button,
+.zk-input input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.zk-input select {
+  border: 0;
+  border-left: 1px solid rgba(32, 73, 55, 0.22);
+  background: var(--warm-cream);
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--forest-green);
+  outline: none;
+}
+.zk-privacy {
+  margin: clamp(12px, 2.4svh, 22px) 0 0;
+  font-size: 11px;
+  color: #6b6a63;
+}
+.zk-result {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 3svh, 32px);
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--forest-green), #142d20);
+  border: 1px solid rgba(176, 144, 81, 0.35);
+  color: var(--pal-white);
+  overflow-y: auto;
+}
+.zk-result > small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+.zk-result > strong {
+  margin: 6px 0;
+  font-size: clamp(34px, 7svh, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.zk-result > p {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--warm-cream);
+}
+.zk-result dl {
+  margin: clamp(12px, 2.4svh, 22px) 0 0;
+  border-top: 1px solid rgba(176, 144, 81, 0.35);
+}
+.zk-result dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: clamp(8px, 1.4svh, 12px) 0;
+  border-bottom: 1px solid rgba(176, 144, 81, 0.25);
+  font-size: 13px;
+}
+.zk-result dt {
+  color: var(--warm-cream);
+}
+.zk-result dd {
+  margin: 0;
+  font-weight: 800;
+  color: var(--antique-gold);
+}
+.zk-note {
+  margin-top: 12px !important;
+  min-height: 0 !important;
+  font-size: 10px !important;
+}
+
+/* ---------- Smaller screens: stack, and let sections grow past one screen if they must ---------- */
+@media (max-width: 1100px) {
+  .daily-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .daily-today {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 28px;
+  }
+  .daily-today .kicker {
+    flex-basis: 100%;
+  }
+  .daily-count {
+    border: 0;
+    padding: 0;
+  }
+  .daily-links {
+    margin-top: 0;
+  }
+}
+@media (max-width: 900px) {
+  .cal-layout,
+  .zk-layout {
+    grid-template-columns: 1fr;
+  }
+  .cal-month {
+    order: -1;
+    min-height: min(560px, calc(100svh - var(--header-h) - 40px));
+  }
+  .cal-events {
+    max-height: 340px;
+  }
+}
+@media (max-width: 700px) {
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+  .daily-today {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .daily-card-body {
+    max-height: 50svh;
+  }
+  .tool-page {
+    padding: 16px;
+  }
+  .zk-fields {
+    grid-template-columns: 1fr;
+  }
+  .cal-grid small {
+    font-size: 8px;
+  }
+  .cal-credit {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+.daily-narrator {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--forest-green);
+}
+
+/* ---------- Salaah section: one screen under the header; the sky takes whatever room is left ---------- */
+@media (min-width: 901px) {
+  .prayer-v2 {
+    height: calc(100svh - var(--header-h));
+    min-height: 34rem !important;
+    padding-top: clamp(14px, 2.4svh, 28px) !important;
+    padding-bottom: clamp(14px, 2.4svh, 28px) !important;
+  }
+  .prayer-v2 > .wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .prayer-v2 .sun-scene {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .prayer-v2 .sky-layer {
+    flex: 1;
+    height: auto !important;
+    min-height: 110px;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .prayer-v2-head {
+    margin-bottom: 10px !important;
+  }
+  .prayer-v2 h2 {
+    font-size: clamp(22px, 4.4svh, 34px) !important;
+  }
+  .prayer-sub {
+    margin-top: 4px !important;
+  }
+  .prayer-dashboard {
+    margin-top: 10px !important;
+  }
+  .prayer-times-panel,
+  .prayer-next-panel {
+    padding: 14px 18px !important;
+  }
+  .panel-head {
+    margin-bottom: 6px !important;
+  }
+  .prayer-item {
+    min-height: 54px !important;
+    padding: 8px 8px !important;
+  }
+  .prayer-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex-basis: 34px !important;
+  }
+  .time-note {
+    margin-top: 8px !important;
+    padding: 6px 10px !important;
+  }
+  .next-prayer-time {
+    font-size: clamp(34px, 6svh, 46px) !important;
+  }
+  .prayer-next-panel p {
+    margin: 4px 0 !important;
+  }
+  .countdown {
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+  }
+}
+
+/* The home page's clock links to the full Salaah Tracker. */
+a.live-clock {
+  transition: border-color 0.2s, background 0.2s;
+}
+a.live-clock:hover {
+  border-color: var(--antique-gold) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+.live-link {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--antique-gold) !important;
+}

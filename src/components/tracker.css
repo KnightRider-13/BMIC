@@ -1,0 +1,516 @@
+/* Salaah Tracker and the times board (/salaah-times). */
+
+.tracker-section {
+  padding: 8px 12px 12px;
+  background: linear-gradient(160deg, #0b1410, var(--forest-green) 70%, #12251b);
+}
+
+/*
+ * --scene is the width of the space for the masjid beside the board's --panel.
+ * --w is the picture's width; it is anchored to the bottom and centred on the sun's arc.
+ */
+.tracker {
+  position: relative;
+  container-type: inline-size;
+  --scene: calc(100cqw);
+  --w: calc(var(--scene) * 1.36);
+}
+
+.tracker-scene {
+  position: relative;
+  height: calc(100svh - var(--header-h) - 16px);
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b1a2c;
+}
+.tracker-picture {
+  position: absolute;
+  bottom: 0;
+  left: min(0px, calc(var(--scene) / 2 - var(--w) * 0.5134));
+  width: var(--w);
+  aspect-ratio: 1675 / 1199;
+  isolation: isolate;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.tracker-picture.is-ready {
+  opacity: 1;
+}
+/* The pictures have 1500 more rows of sky above the frame. */
+.tracker-layers {
+  position: absolute;
+  inset: auto 0 0 0;
+  aspect-ratio: 1675 / 2699;
+}
+.tracker-layers img {
+  transition: opacity 1s;
+}
+.tracker-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tracker-light {
+  overflow: visible;
+  mix-blend-mode: screen;
+}
+.sky-mask {
+  mask: url("/images/masjid-sky/sky-mask.webp") 0 0 / 100% 100% no-repeat;
+}
+
+.tracker-note {
+  position: absolute;
+  inset: 8px 0 auto;
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* A salaah's place on the arc. */
+.tracker-spot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+}
+.tracker-spot.is-now {
+  z-index: 10;
+}
+.tracker-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--antique-gold);
+  box-shadow: 0 0 0 2px #fff;
+}
+.is-now .tracker-dot {
+  background: var(--pal-red);
+}
+.tracker-label {
+  position: absolute;
+  white-space: nowrap;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(10, 22, 16, 0.78);
+  color: #fff;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.tracker-label span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.is-now .tracker-label {
+  background: var(--pal-red);
+  border-bottom: 2px solid var(--antique-gold);
+}
+.tracker-left {
+  font-weight: 600;
+}
+/* Labels sit inside the arc, clear of the sun; Fajr and Isha sit outside its ends. */
+.spot-fajr .tracker-label {
+  right: 100%;
+  top: 50%;
+  margin-right: 8px;
+  transform: translateY(-50%);
+}
+.spot-isha .tracker-label {
+  left: 100%;
+  top: 50%;
+  margin-left: 8px;
+  transform: translateY(-50%);
+}
+.spot-maghrib .tracker-label {
+  right: 100%;
+  top: 50%;
+  margin-right: calc(var(--w) * 0.024);
+  transform: translateY(-50%);
+}
+.spot-asr .tracker-label {
+  right: 100%;
+  top: 100%;
+  margin-right: calc(var(--w) * 0.012);
+  margin-top: calc(var(--w) * 0.012);
+}
+.spot-zuhr .tracker-label {
+  left: 50%;
+  top: 100%;
+  margin-top: calc(var(--w) * 0.018);
+  transform: translateX(-50%);
+}
+
+/* Phones: the time and the current salaah in the tall sky. */
+.tracker-phone {
+  display: none;
+  position: absolute;
+  inset: 13% 0 auto;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.tracker-phone p {
+  margin: 0;
+}
+.tracker-phone-time {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.tracker-phone-salaah {
+  margin-top: 14px !important;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--antique-gold);
+}
+.tracker-phone-left {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1023px) and (orientation: portrait) {
+  .tracker-phone {
+    display: block;
+  }
+  .tracker-left {
+    display: none;
+  }
+}
+
+.tracker-panel {
+  padding: 12px 0 0;
+}
+
+/* Wide screens: the scene and the board side by side, together one screen tall. */
+@media (min-width: 1024px) {
+  .tracker-section {
+    height: calc(100svh - var(--header-h));
+    min-height: 560px;
+    padding: 10px 16px 14px;
+  }
+  .tracker {
+    height: 100%;
+    container-type: size;
+    --panel: clamp(18rem, 24.5cqw, 25rem);
+    --scene: calc(100cqw - var(--panel) - 1rem);
+    --w: max(var(--scene), min(var(--scene) * 1.36, 100cqh * 1.397));
+  }
+  .tracker-scene {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--scene);
+    height: auto;
+    min-height: 0;
+    border-radius: 18px;
+  }
+  .tracker-panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--panel);
+    padding: 0;
+  }
+  .tracker-spot {
+    width: 13px;
+    height: 13px;
+  }
+  .tracker-dot {
+    box-shadow: 0 0 0 3px #fff;
+  }
+  .tracker-label {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 17px;
+  }
+  .tracker-left {
+    font-size: 12px;
+  }
+  .tracker-note {
+    top: 12px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- The times board ---------- */
+.board-wrap {
+  height: 100%;
+  container-type: inline-size;
+}
+@media (min-width: 1024px) {
+  .board-wrap {
+    container-type: size;
+  }
+}
+.board-wrap.is-loading {
+  animation: board-pulse 1.6s ease-in-out infinite;
+}
+@keyframes board-pulse {
+  50% {
+    opacity: 0.75;
+  }
+}
+/* Sized in em throughout, so the whole board scales with this font size. */
+.board {
+  height: 100%;
+  font-size: 5.2cqw;
+  padding: 0.3em;
+  border-radius: 0.55em;
+  background: linear-gradient(135deg, #d9bf86, var(--antique-gold) 35%, #8a6d36 65%, #c9a96a);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 1024px) {
+  .board {
+    font-size: min(5.5cqw, 2.15cqh);
+  }
+}
+.board-face {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.32em;
+  color: var(--warm-cream);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(222, 210, 185, 0.06) 1px, transparent 0) 0 0 / 0.9em 0.9em,
+    linear-gradient(170deg, #275a43, var(--forest-green) 45%, #173a2b 80%, #12301f);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.4);
+}
+/* The Palestinian flag along the top of the board. */
+.board-flag {
+  flex: none;
+  height: 0.42em;
+  background:
+    linear-gradient(to right bottom, var(--pal-red) 50%, transparent 50%) 0 0 / 0.55em 0.42em no-repeat,
+    linear-gradient(var(--pal-black) 0 33.3%, var(--pal-white) 33.3% 66.6%, var(--pal-green) 66.6%);
+}
+.board-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.45em 0.6em 0.35em;
+}
+.board-logo {
+  width: 3.4em;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+.board-name,
+.board-sub {
+  margin: 0;
+  text-transform: uppercase;
+}
+.board-name {
+  font-size: 1.05em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: var(--pal-white);
+}
+.board-sub {
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--antique-gold);
+}
+
+.board-lights {
+  flex: none;
+  margin: 0 0.45em;
+  padding: 0.3em 0;
+  overflow: hidden;
+  border-radius: 0.2em;
+  background: #050806;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.board-marquee {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-led), monospace;
+  font-size: 0.95em;
+  line-height: 1.25;
+  color: #5dff9a;
+  text-shadow: 0 0 0.35em rgba(40, 255, 120, 0.75);
+  animation: board-marquee 24s linear infinite;
+}
+.board-marquee span {
+  white-space: pre;
+  padding: 0 1.5em;
+}
+@keyframes board-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.board-clock {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-led), monospace;
+  font-size: 2.6em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-shadow: 0 0 0.25em rgba(255, 255, 255, 0.75);
+}
+.board-note {
+  flex: none;
+  margin: 0.45em 0 0;
+  padding: 0 0.5em;
+  text-align: center;
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--warm-cream);
+}
+
+.board-table-wrap {
+  flex: 1;
+  min-height: 0;
+  padding: 0.2em 0.5em 0;
+}
+.board-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.22em;
+  text-align: left;
+}
+.board-table thead th {
+  font-size: 0.5em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+.board-table thead th + th {
+  width: 8.4em;
+  text-align: center;
+}
+.board-table tbody th {
+  padding: 0 0.3em 0 0.25em;
+  border-left: 0.12em solid transparent;
+}
+.board-table tbody tr.is-now th {
+  border-left-color: var(--pal-red);
+}
+.board-row-name,
+.board-row-note {
+  display: block;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.board-row-name {
+  white-space: nowrap;
+  font-size: 0.9em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--pal-white);
+}
+.is-now .board-row-name {
+  color: var(--antique-gold);
+}
+.board-row-note {
+  font-size: 0.48em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--warm-cream);
+  opacity: 0.85;
+}
+.board-table td {
+  padding-left: 0.3em;
+}
+.board-led {
+  display: block;
+  white-space: nowrap;
+  padding: 0 0.35em;
+  border-radius: 0.15em;
+  background: #050806;
+  text-align: right;
+  font-family: var(--font-led), monospace;
+  font-size: 1.1em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.led-green {
+  color: #5dff9a;
+  text-shadow: 0 0 0.35em rgba(40, 255, 120, 0.75);
+}
+.led-red {
+  color: #ff4d3d;
+  text-shadow: 0 0 0.35em rgba(255, 60, 40, 0.8);
+}
+.led-off {
+  color: rgba(255, 255, 255, 0.22);
+}
+.led-colon {
+  position: relative;
+  display: inline-block;
+  width: 0.16em;
+  height: 0.68em;
+  margin: 0 0.06em;
+}
+.led-colon span {
+  position: absolute;
+  left: 0;
+  width: 0.15em;
+  height: 0.15em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.led-colon span:first-child {
+  top: 0.1em;
+}
+.led-colon span:last-child {
+  bottom: 0.06em;
+}
+
+.board-verse {
+  flex: none;
+  padding: 0.25em 0.6em 0.45em;
+  text-align: center;
+}
+.board-verse p {
+  margin: 0;
+}
+.board-verse p:first-child {
+  font-family: var(--font-board-arabic), "Amiri", serif;
+  font-size: 1em;
+  line-height: 1.55;
+  color: var(--antique-gold);
+}
+.board-verse p:last-child {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--warm-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-marquee,
+  .board-wrap.is-loading {
+    animation: none;
+  }
+  .tracker-layers img {
+    transition: none;
+  }
+}

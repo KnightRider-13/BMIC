@@ -1,7 +1,163 @@
 /*
- * Tailwind utilities stay available, but without Preflight (its CSS reset):
- * the site styles in site.css rely on default browser margins.
+ * The site's own styles (site.css and the components' CSS) are in the "site" layer, in the
+ * order they always had. Tailwind's utilities come after them, so a utility always wins.
+ * There is no Preflight (Tailwind's CSS reset): site.css relies on the browser's default
+ * margins. Parts built with utilities (the dashboard, dialogs) sit in a "tw" element, which
+ * gets the reset they expect.
  */
-@layer theme, base, components, utilities;
+@layer theme, base, site, reset, utilities;
 @import "tailwindcss/theme.css" layer(theme);
+@import "./site.css" layer(site);
+@import "../components/legal.css" layer(site);
+@import "../components/features.css" layer(site);
+@import "../components/tracker.css" layer(site);
 @import "tailwindcss/utilities.css" layer(utilities);
+
+/* Bosmont's colours: forest green, antique gold, cream, and the flag's red. */
+@theme {
+  --color-forest-950: #092f21;
+  --color-forest-900: #204937;
+  --color-forest-800: #2c5c46;
+  --color-forest-700: #3a7058;
+  --color-gold-300: #dcc58f;
+  --color-gold-400: #c9a862;
+  --color-gold-500: #b09051;
+  --color-gold-600: #8f733d;
+  --color-cream-50: #fbf9f4;
+  --color-cream-100: #f6f3ec;
+  --color-cream-200: #e6dfcf;
+  --color-ink: #171c19;
+  --color-flag-red: #ed2e38;
+  --color-flag-green: #009639;
+
+  /* The space at the sides of every page: 20px on phones, 60px on tablets, 80px on laptops. */
+  --spacing-gutter: clamp(1.25rem, 10.4vw - 1.25rem, 5rem);
+
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slide-in: slide-in 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-slide-out: slide-out 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* "--from" is the side the next one comes from. */
+  @keyframes slide-in {
+    from {
+      transform: translateX(var(--from));
+    }
+  }
+
+  @keyframes slide-out {
+    to {
+      transform: translateX(calc(var(--from) * -1));
+      visibility: hidden;
+    }
+  }
+}
+
+/* What Preflight would do, for the parts built with utilities. */
+@layer reset {
+  .tw,
+  .tw *,
+  .tw ::before,
+  .tw ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  .tw :where(h1, h2, h3, h4, h5, h6, p) {
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
+    max-width: none;
+  }
+  .tw :where(ol, ul, menu) {
+    list-style: none;
+  }
+  .tw :where(img, svg, video, canvas) {
+    display: block;
+  }
+  .tw :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  .tw :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: transparent;
+    border-radius: 0;
+  }
+  .tw :where(button) {
+    cursor: pointer;
+  }
+  .tw :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .tw :where(table) {
+    border-collapse: collapse;
+  }
+  .tw :where(textarea) {
+    resize: vertical;
+  }
+  .tw :where(::placeholder) {
+    opacity: 1;
+  }
+}
+
+/* One full screen. The sticky header sits on top, so a section fills exactly what remains. */
+@utility full-screen {
+  min-height: calc(100svh - var(--header-h));
+}
+
+/* Bosmont's main button: a red pill that turns forest green. */
+@utility btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--color-flag-red);
+  box-shadow: 0 10px 24px rgb(237 46 56 / 0.2);
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  &:hover {
+    background: var(--color-forest-900);
+    box-shadow: 0 12px 26px rgb(32 73 55 / 0.24);
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid currentColor;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}

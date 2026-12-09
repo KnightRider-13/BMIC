@@ -1,15 +1,22 @@
-import { ContactLink } from "@/components/ContactModal";
-import { CopyBankButton } from "@/components/CopyBankButton";
+import Link from "next/link";
+import { AnnouncementList } from "@/components/AnnouncementList";
+import { Announcements } from "@/components/Announcements";
+import { Classes } from "@/components/Classes";
 import { DailyReminder } from "@/components/DailyReminder";
+import { Donate } from "@/components/Donate";
+import { NextEvents } from "@/components/Events";
 import { PrayerTimes } from "@/components/PrayerTimes";
 import { Reveal } from "@/components/Reveal";
-import { bankDetails, classes, events, quickLinks, values } from "@/lib/content";
+import { quickLinks, values } from "@/lib/content";
 
 export default function Home() {
   return (
     <main>
       {/* Hero */}
       <section className="hero hero-v2" id="home">
+        <div className="tw hero-announcements">
+          <Announcements />
+        </div>
         <div className="hero-inner hero-inner-v2">
           <div className="hero-copy hero-copy-v2">
             <div className="eyebrow">Bosmont · Islamic Centre</div>
@@ -26,9 +33,9 @@ export default function Home() {
               <a className="btn btn-primary" href="#salaah">
                 View today&apos;s prayer times ↗
               </a>
-              <a className="btn btn-outline" href="#classes">
+              <Link className="btn btn-outline" href="/classes">
                 Explore learning
-              </a>
+              </Link>
             </div>
             <div className="hero-trust">
               <span className="trust-mark">✦</span>
@@ -66,24 +73,13 @@ export default function Home() {
               connections.
             </p>
           </div>
-          <div className="eventgrid">
-            {events.map((e) => (
-              <article key={e.title} className="event">
-                <div className={`eventvisual eventvisual--${e.visual}`}>
-                  <div className="date">
-                    <span>{e.day}</span>
-                    <strong>{e.date}</strong>
-                    <small>{e.month}</small>
-                  </div>
-                </div>
-                <div className="eventbody">
-                  <h3>{e.title}</h3>
-                  <p>{e.description}</p>
-                  <div className="eventmeta">◷ &nbsp;{e.time}</div>
-                  <div className="eventmeta">⌖ &nbsp;{e.place}</div>
-                </div>
-              </article>
-            ))}
+          <div className="tw">
+            <NextEvents />
+          </div>
+          <div className="section-more">
+            <Link className="btn btn-primary" href="/events">
+              All events ↗
+            </Link>
           </div>
         </Reveal>
       </section>
@@ -137,9 +133,9 @@ export default function Home() {
               ))}
             </div>
             <div className="cta-row">
-              <a className="btn btn-primary" href="#classes">
-                Explore our classes ↗
-              </a>
+              <Link className="btn btn-primary" href="/about">
+                More about us ↗
+              </Link>
             </div>
           </div>
         </Reveal>
@@ -158,21 +154,13 @@ export default function Home() {
               for details and registration.
             </p>
           </div>
-          <div className="classgrid">
-            {classes.map((c) => (
-              <div key={c.title} className="classcard">
-                <div className="classicon">{c.icon}</div>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <div className="classdetail">
-                  {c.schedule}
-                  <br />
-                  Coordinator: To be added
-                  <br />
-                  Contact: To be added
-                </div>
-              </div>
-            ))}
+          <div className="tw">
+            <Classes />
+          </div>
+          <div className="section-more">
+            <Link className="btn btn-primary" href="/classes">
+              All classes ↗
+            </Link>
           </div>
         </Reveal>
       </section>
@@ -189,27 +177,7 @@ export default function Home() {
               Your contributions help support masjid operations, programmes, education and community initiatives.
             </p>
           </div>
-          <div className="donategrid">
-            <div className="donateintro">
-              <div className="kicker">Sadaqah · Community support</div>
-              <h3>Every contribution matters.</h3>
-              <p>
-                Support the masjid and its work in serving the community. Banking details are provided for
-                convenient donations.
-              </p>
-              <ContactLink className="btn btn-primary">Donation enquiries ↗</ContactLink>
-            </div>
-            <div className="bankcard">
-              <h3>Banking Details</h3>
-              {bankDetails.map((d) => (
-                <div key={d.label} className="bankrow">
-                  <span>{d.label}</span>
-                  <b>{d.value}</b>
-                </div>
-              ))}
-              <CopyBankButton />
-            </div>
-          </div>
+          <Donate />
         </Reveal>
       </section>
 
@@ -223,16 +191,7 @@ export default function Home() {
             </div>
             <p className="sub">Important updates and notices from your masjid, in one place.</p>
           </div>
-          <div className="announcementbox">
-            <div className="announcementicon">📢</div>
-            <div>
-              <h3>Community notices</h3>
-              <p>
-                Announcements, programme changes and important community updates will appear here. This is a
-                sample placeholder for the mockup.
-              </p>
-            </div>
-          </div>
+          <AnnouncementList />
         </Reveal>
       </section>
     </main>

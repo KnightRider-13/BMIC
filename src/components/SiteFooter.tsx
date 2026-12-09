@@ -1,23 +1,27 @@
-import Image from "next/image";
 import Link from "next/link";
 import { legalNav } from "@/lib/site";
 import { ContactLink } from "./ContactModal";
+import { FooterLogo } from "./FooterLogo";
+import { Socials } from "./Socials";
 
 export function SiteFooter() {
   return (
     <footer className="footer">
       <div className="footerin">
         <div className="footerbrand">
-          <Image src="/images/bmic-logo.png" alt="Bosmont Masjid logo" width={150} height={70} />
+          <FooterLogo />
           <p>A place for worship, knowledge, service and community.</p>
+          <div className="tw [&_img]:opacity-100 [&_img]:filter-none">
+            <Socials className="mt-4" />
+          </div>
         </div>
         <div>
           <h4>Explore</h4>
           <div className="footerlinks">
-            <Link href="/#home">Home</Link>
-            <Link href="/#events">Events</Link>
-            <Link href="/#about">About Us</Link>
-            <Link href="/#classes">Classes</Link>
+            <Link href="/">Home</Link>
+            <Link href="/events">Events</Link>
+            <Link href="/about">About Us</Link>
+            <Link href="/classes">Classes</Link>
             <Link href="/salaah-times">Salaah Times</Link>
             <Link href="/islamic-calendar">Islamic Calendar</Link>
             <Link href="/zakaat">Zakaat Calculator</Link>

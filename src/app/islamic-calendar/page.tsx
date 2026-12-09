@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IslamicCalendar } from "@/components/IslamicCalendar";
 
 export const metadata: Metadata = {
-  title: "Islamic Calendar | Bosmont Masjid Islamic Centre",
+  title: "Islamic Calendar",
   description: "South Africa's Islamic calendar, the Ramadaan countdown and the coming Islamic occasions.",
 };
 

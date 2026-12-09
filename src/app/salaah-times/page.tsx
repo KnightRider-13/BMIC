@@ -3,7 +3,7 @@ import { SalaahTracker } from "@/components/SalaahTracker";
 import timetable from "@/lib/timetable.json";
 
 export const metadata: Metadata = {
-  title: "Salaah Times | Bosmont Masjid Islamic Centre",
+  title: "Salaah Times",
   description: "Today's salaah times, the masjid's times board and a live tracker of the sun over Bosmont Masjid.",
 };
 

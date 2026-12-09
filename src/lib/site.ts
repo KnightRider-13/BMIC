@@ -22,27 +22,8 @@ export const salaahSettings = {
   asr: "hanafi" as "hanafi" | "shafi",
 };
 
-/** Minutes from athaan to jamaat, unless the masjid has set a jamaat time below. */
+/** Minutes from athaan to jamaat, unless the masjid has set a jamaat time on the dashboard. */
 export const jamaatDelay = { Fajr: 15, Zuhr: 15, Asr: 15, Maghrib: 0, Isha: 15 };
-
-/**
- * The masjid's own athaan and jamaat times for the times board, as "13:15". Any left out are
- * worked out from the day's start times and `jamaatDelay`. Setting even one tells visitors
- * the board shows the masjid's own times rather than general ones.
- * Note: a fixed time drifts out of its salaah's window as the seasons change; review them monthly.
- */
-export const masjidTimes: Partial<
-  Record<
-    | `${"Fajr" | "Zuhr" | "Asr" | "Maghrib" | "Isha" | "HolidayZuhr"}${"Athaan" | "Jamaat"}`
-    | "JumuahLecture"
-    | "JumuahJamaat",
-    string
-  >
-> = {
-  // FajrJamaat: "04:15",
-  // JumuahLecture: "12:30",
-  // JumuahJamaat: "13:00",
-};
 
 export const legalNav = [
   { href: "/privacy-policy", label: "Privacy Policy" },
@@ -50,3 +31,58 @@ export const legalNav = [
   { href: "/popia", label: "POPIA" },
   { href: "/paia-manual", label: "PAIA Manual" },
 ];
+
+/** Icons from the site's artwork, in public/icons (see scripts/prepare-icons.mjs). */
+export type ArtIconName =
+  | "announcement"
+  | "arabic"
+  | "calendar"
+  | "calendar-clock"
+  | "community"
+  | "education"
+  | "envelope"
+  | "facebook"
+  | "handshake"
+  | "heart"
+  | "instagram"
+  | "leaf"
+  | "learning"
+  | "madrasah"
+  | "mosque"
+  | "people"
+  | "pin"
+  | "quran"
+  | "quran-stand"
+  | "sadaqah"
+  | "salaah"
+  | "tiktok"
+  | "whatsapp";
+
+/** TODO: the masjid's links, e.g. "https://wa.me/27...". A badge is not clickable until it has one. */
+export const socials: { icon: ArtIconName; label: string; href: string }[] = [
+  { icon: "facebook", label: "Facebook", href: "" },
+  { icon: "instagram", label: "Instagram", href: "" },
+  { icon: "tiktok", label: "TikTok", href: "" },
+  { icon: "whatsapp", label: "WhatsApp", href: "" },
+];
+
+/**
+ * The donations section. The dashboard can change the title, details and
+ * reference for a while, but never the bank account.
+ */
+export const donations = {
+  title: "Give with sincerity",
+  details:
+    "Your contributions help support masjid operations, programmes, education and community initiatives. Every contribution, big or small, matters.",
+  reference: "Donation / Your Name",
+  // TODO: the masjid's bank details.
+  bank: [
+    ["Account name", "Bosmont Masjid Islamic Centre"],
+    ["Bank", "To be supplied"],
+    ["Account number", "To be supplied"],
+    ["Branch code", "To be supplied"],
+  ],
+};
+
+/** TODO: the website's address once it has one, for link previews and the sitemap. */
+export const siteUrl = "https://bosmontmasjid.co.za";

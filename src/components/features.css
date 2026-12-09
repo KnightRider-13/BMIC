@@ -770,3 +770,128 @@ a.live-clock:hover {
   font-weight: 700;
   color: var(--antique-gold) !important;
 }
+
+/* Donations: the copy buttons beside the account number and reference */
+.donate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.copy-one {
+  margin-left: 10px;
+  border: 1px solid #ed2e3840;
+  background: #fbe8e9;
+  color: #ed2e38;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.donategrid.is-loading .donateintro h3,
+.donategrid.is-loading .donateintro p {
+  min-height: 1.6em;
+  border-radius: 8px;
+  background: #ffffff1a;
+}
+
+/* Announcements from the dashboard */
+.announcement-list {
+  display: grid;
+  gap: 12px;
+}
+.announcementbox.is-urgent {
+  border-color: #ed2e3866;
+  box-shadow: 0 10px 26px #ed2e3814;
+}
+.announcementbox .until {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--antique-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Home page: links under the events and classes */
+.section-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(8px, 1.5svh, 18px);
+}
+
+/* The dashboard's announcements, across the top of the hero */
+.hero-announcements {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+.btn-outline.btn-on-dark {
+  border-color: #ffffff80 !important;
+  color: #fff !important;
+}
+.btn-outline.btn-on-dark:hover {
+  background: #ffffff1a;
+}
+
+/* Contact form */
+.contact-error {
+  margin: 10px 0 0;
+  color: #b3141c;
+  font-size: 13px;
+}
+.contact-privacy {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7c73;
+}
+.contact-privacy a {
+  color: var(--forest-green);
+  text-decoration: underline;
+}
+.contact-sent {
+  padding: 28px 0 8px;
+  text-align: center;
+}
+.contact-sent-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--forest-green);
+}
+.contact-sent p {
+  color: #6b7c73;
+  font-size: 14px;
+}
+
+/* The two fields side by side may shrink, so neither overflows the form. */
+.formgrid .formgroup,
+.formgrid input {
+  min-width: 0;
+}
+
+/* One screen each on laptops and desktops: the hero, events, classes and donations. */
+@media (min-width: 1024px) {
+  .hero.hero-v2 {
+    min-height: 0;
+    height: calc(100svh - var(--header-h));
+  }
+  .hero.hero-v2 .hero-inner-v2 {
+    min-height: 0 !important;
+    padding-top: clamp(24px, 7svh, 72px) !important;
+    padding-bottom: clamp(24px, 7svh, 88px) !important;
+  }
+  #events,
+  #classes,
+  #donate {
+    padding-top: clamp(24px, 4.5svh, 84px);
+    padding-bottom: clamp(24px, 4.5svh, 84px);
+  }
+}
+
+/* Links to a section stop below the sticky header. */
+html {
+  scroll-padding-top: var(--header-h);
+}

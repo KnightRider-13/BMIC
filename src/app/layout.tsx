@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { Amiri_Quran, Inter } from "next/font/google";
 import "./globals.css";
-import "./site.css";
-import "@/components/legal.css";
-import "@/components/features.css";
-import "@/components/tracker.css";
 import { ContactProvider } from "@/components/ContactModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { org, siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,9 +15,18 @@ const inter = Inter({
 const amiri = Amiri_Quran({ variable: "--font-arabic", subsets: ["arabic"], weight: "400", preload: false });
 
 export const metadata: Metadata = {
-  title: "Bosmont Masjid Islamic Centre",
-  description:
-    "A welcoming home for worship, learning, compassion and community in Bosmont, Johannesburg.",
+  // Where pictures in link previews are, wherever the page was opened.
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    siteName: org.name,
+    type: "website",
+    images: ["/images/share/hero-palestine.jpg"],
+  },
+  title: {
+    default: org.name,
+    template: `%s | ${org.name}`,
+  },
+  description: "A welcoming home for worship, learning, compassion and community in Bosmont, Johannesburg.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

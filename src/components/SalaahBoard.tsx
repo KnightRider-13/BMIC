@@ -4,7 +4,8 @@ import { Amiri, Doto } from "next/font/google";
 import Image from "next/image";
 import type { HijriDates } from "@/lib/clock";
 import { currentSalaah, formatTime, hasOwnTimes, masjidSalaah, type DayTimes, type SalaahName } from "@/lib/salaah";
-import { masjidTimes, salaahSettings } from "@/lib/site";
+import { salaahSettings } from "@/lib/site";
+import { useContent } from "@/lib/useContent";
 
 /** The dots of the board's lights. Only the board uses these fonts, so they load only where it is. */
 const led = Doto({ variable: "--font-led", subsets: ["latin"], weight: "900" });
@@ -26,10 +27,12 @@ export function SalaahBoard({
   times: DayTimes | null;
   hijriDates: HijriDates;
 }) {
-  const own = masjidTimes;
+  const { content, failed } = useContent();
+  // Blank until we know whether the masjid has set its own times.
+  const own = content?.salaah ?? (failed ? {} : null);
   const current = clock && times && currentSalaah(times, clock.minutes);
   const masjid = (name: SalaahName) => {
-    const set = times ? masjidSalaah(times, own, name) : undefined;
+    const set = times && own ? masjidSalaah(times, own, name) : undefined;
     return { athaan: { time: boardTime(set?.athaan) }, jamaat: { time: boardTime(set?.jamaat) } };
   };
   const red = (minutes?: number): Time => ({ time: boardTime(minutes), colour: "red" });
@@ -43,14 +46,14 @@ export function SalaahBoard({
     {
       name: "Zuhr",
       note: "Sundays & public holidays",
-      athaan: { time: own.HolidayZuhrAthaan ?? "" },
-      jamaat: { time: own.HolidayZuhrJamaat ?? "" },
+      athaan: { time: own?.HolidayZuhrAthaan ?? "" },
+      jamaat: { time: own?.HolidayZuhrJamaat ?? "" },
     },
     {
       name: "Jumu'ah",
       note: "Lecture & jamaat",
-      athaan: { time: own.JumuahLecture ?? "" },
-      jamaat: { time: own.JumuahJamaat ?? "" },
+      athaan: { time: own?.JumuahLecture ?? "" },
+      jamaat: { time: own?.JumuahJamaat ?? "" },
     },
     { name: "Subh Saadiq", note: "Fajr begins", jamaat: { time: boardTime(times?.fajr) } },
     { name: "Sunrise", note: "Fajr ends", jamaat: red(times?.sunrise) },
@@ -92,9 +95,9 @@ export function SalaahBoard({
           </div>
 
           <p className="board-note">
-            {hasOwnTimes(own)
-              ? "Athaan and jamaat as observed at our masjid"
-              : `${salaahSettings.place} start times. Jamaat times to be confirmed by the masjid.`}
+            {own && !hasOwnTimes(own)
+              ? `${salaahSettings.place} start times. Jamaat times to be confirmed by the masjid.`
+              : "Athaan and jamaat as observed at our masjid"}
           </p>
 
           <div className="board-table-wrap">

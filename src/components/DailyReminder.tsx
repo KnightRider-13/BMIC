@@ -17,87 +17,108 @@ export function DailyReminder() {
   return (
     <div className="daily-grid">
       <aside className="daily-today">
-        <div className="kicker">Today</div>
-        <p className="daily-greg">{date ? formatDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : " "}</p>
-        <p className="daily-hijri">{hijri ? `${hijri.day} ${hijri.monthName}` : "…"}</p>
-        <p className="daily-hijri-year">{hijri ? `${hijri.year} AH` : " "}</p>
-
-        <div className="daily-count">
-          {inRamadaan ? (
-            <>
-              <small>Ramadaan Mubarak</small>
-              <strong>Day {hijri.day}</strong>
-              <span>of Ramadaan</span>
-            </>
-          ) : (
-            <>
-              <small>Ramadaan in</small>
-              <strong>{daysToRamadaan ?? "–"}</strong>
-              <span>{daysToRamadaan === 1 ? "day" : "days"}{ramadaan && ` · expected ${formatDate(ramadaan.date, { day: "numeric", month: "short", year: "numeric" })}`}</span>
-            </>
-          )}
+        <div>
+          <small>{date ? formatDate(date, { weekday: "long", day: "numeric", month: "long" }) : "Today"}</small>
+          <strong>{hijri ? `${hijri.day} ${hijri.monthName}` : "…"}</strong>
+          <span>{hijri ? `${hijri.year} AH` : " "}</span>
         </div>
-
-        {nextOccasion && (
-          <p className="daily-next">
-            <small>Next occasion</small>
-            <b>{nextOccasion.name}</b>
-            <span>{formatDate(nextOccasion.date, { weekday: "short", day: "numeric", month: "long" })}</span>
-          </p>
+        {inRamadaan ? (
+          <div>
+            <small>Ramadaan Mubarak</small>
+            <strong>Day {hijri.day}</strong>
+            <span>of Ramadaan</span>
+          </div>
+        ) : (
+          <div>
+            <small>Ramadaan in</small>
+            <strong>
+              {daysToRamadaan ?? "–"} {daysToRamadaan === 1 ? "day" : "days"}
+            </strong>
+            <span>
+              {ramadaan
+                ? `Expected ${formatDate(ramadaan.date, { day: "numeric", month: "long", year: "numeric" })}`
+                : " "}
+            </span>
+          </div>
         )}
-
-        <div className="daily-links">
-          <Link className="btn btn-primary" href="/islamic-calendar">
-            Islamic calendar ↗
-          </Link>
-          <Link className="btn btn-outline" href="/zakaat">
-            Zakaat calculator
-          </Link>
-        </div>
+        {nextOccasion && (
+          <div>
+            <small>Next occasion</small>
+            <strong>{nextOccasion.name}</strong>
+            <span>{formatDate(nextOccasion.date, { weekday: "long", day: "numeric", month: "long" })}</span>
+          </div>
+        )}
+        <Link className="btn btn-primary" href="/islamic-calendar">
+          Islamic calendar ↗
+        </Link>
       </aside>
 
-      <article className="daily-card daily-verse" aria-busy={!daily}>
-        <div className="daily-card-head">
-          <span className="daily-tag">Verse of the day</span>
-          {daily && <span className="daily-ref">{daily.verse.source}</span>}
-        </div>
-        <div className="daily-card-body">
-          {daily ? (
-            <>
-              <p className="daily-arabic" lang="ar" dir="rtl">
-                {daily.verse.arabic}
-              </p>
-              <p className="daily-translation">“{daily.verse.text}”</p>
-            </>
-          ) : (
-            <Placeholder failed={failed} />
-          )}
-        </div>
-        <p className="daily-source">Translation: Sahih International</p>
-      </article>
-
-      <article className="daily-card daily-hadith" aria-busy={!daily}>
-        <div className="daily-card-head">
-          <span className="daily-tag">Hadith of the day</span>
-          {daily && <span className="daily-ref">{daily.hadith.source}</span>}
-        </div>
-        <div className="daily-card-body">
-          {daily ? (
-            <>
-              <p className="daily-narrator">Narrated by {daily.hadith.narrator}</p>
-              <p className="daily-translation">{daily.hadith.text}</p>
-            </>
-          ) : (
-            <Placeholder failed={failed} />
-          )}
-        </div>
-      </article>
+      <DailyCard
+        title="Verse of the day"
+        failed={failed}
+        content={
+          daily && {
+            arabic: daily.verse.arabic,
+            text: daily.verse.text,
+            source: daily.verse.source,
+            credit: "Translation: Sahih International",
+          }
+        }
+      />
+      <DailyCard
+        title="Hadith of the day"
+        failed={failed}
+        content={
+          daily && {
+            text: daily.hadith.text,
+            source: daily.hadith.source,
+            credit: `Narrated by ${daily.hadith.narrator}`,
+          }
+        }
+      />
     </div>
   );
 }
 
+/** The verse and the hadith have the same card: title, text in the middle, then where it is from. */
+function DailyCard({
+  title,
+  content,
+  failed,
+}: {
+  title: string;
+  content: { arabic?: string; text: string; source: string; credit: string } | null;
+  failed: boolean;
+}) {
+  return (
+    <article className="daily-card" aria-busy={!content && !failed}>
+      <h3>{title}</h3>
+      <div className="daily-card-body">
+        <div>
+          {content ? (
+            <>
+              {content.arabic && (
+                <p className="daily-arabic" lang="ar" dir="rtl">
+                  {content.arabic}
+                </p>
+              )}
+              <p className="daily-text">{content.text}</p>
+            </>
+          ) : (
+            <Placeholder failed={failed} />
+          )}
+        </div>
+      </div>
+      <footer>
+        <b>{content?.source ?? " "}</b>
+        <span>{content?.credit ?? " "}</span>
+      </footer>
+    </article>
+  );
+}
+
 function Placeholder({ failed }: { failed: boolean }) {
-  if (failed) return <p className="daily-translation">Today&apos;s reminder couldn&apos;t be loaded. Please try again later.</p>;
+  if (failed) return <p className="daily-text">Today&apos;s reminder couldn&apos;t be loaded. Please try again later.</p>;
   return (
     <div className="skeleton-lines" role="status" aria-label="Loading">
       <span />

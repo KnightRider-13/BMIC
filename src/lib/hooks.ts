@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { getHijriToday, getIslamicEvents, getTownDays, type HijriToday, type IslamicEvent } from "./api";
 import { salaahSettings } from "./site";
-import { DAY, masjidDate, masjidNow } from "./time";
+import { DAY, masjidDate } from "./time";
 
 /** The masjid's date, updated when the day changes. Null until mounted (it's unknown on the server). */
 export function useMasjidDate() {
@@ -18,21 +18,6 @@ export function useMasjidDate() {
     };
   }, []);
   return date;
-}
-
-/** The masjid's time, every second. Null until mounted. */
-export function useMasjidClock() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    const tick = () => setNow(masjidNow());
-    const first = setTimeout(tick, 0);
-    const id = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-  }, []);
-  return now;
 }
 
 type Load<T> = { data: T | null; failed: boolean };
@@ -53,17 +38,6 @@ function useLoad<T>(key: string | null, load: (key: string) => Promise<T>): Load
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return { data: state.data, failed: state.failed };
-}
-
-/* ---------- Salaah times ---------- */
-
-/** Today's and tomorrow's start times (tomorrow's Fajr follows tonight's Isha). */
-export function useSalaahDays() {
-  const date = useMasjidDate();
-  return useLoad(date, (today) => {
-    const tomorrow = new Date(Date.parse(today) + DAY).toISOString().slice(0, 10);
-    return getTownDays(salaahSettings.townId, today, tomorrow);
-  });
 }
 
 /* ---------- Daily verse and hadith ---------- */

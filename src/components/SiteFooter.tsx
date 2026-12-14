@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { legalNav } from "@/lib/site";
+import { legalNav, mapLink, org } from "@/lib/site";
 import { ContactLink } from "./ContactModal";
 import { FooterLogo } from "./FooterLogo";
 import { Socials } from "./Socials";
@@ -19,9 +19,8 @@ export function SiteFooter() {
           <h4>Explore</h4>
           <div className="footerlinks">
             <Link href="/">Home</Link>
-            <Link href="/events">Events</Link>
+            <Link href="/events">Events &amp; Classes</Link>
             <Link href="/about">About Us</Link>
-            <Link href="/classes">Classes</Link>
             <Link href="/salaah-times">Salaah Times</Link>
             <Link href="/islamic-calendar">Islamic Calendar</Link>
             <Link href="/zakaat">Zakaat Calculator</Link>
@@ -39,9 +38,17 @@ export function SiteFooter() {
         <div>
           <h4>Contact</h4>
           <div className="footerlinks">
-            <span>📍 Bosmont, Johannesburg</span>
-            <span>☎ Contact number to be added</span>
-            <span>✉ Email to be added</span>
+            <a
+              href={mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📍 68 Langeberg Ave, Bosmont, Johannesburg, 2093
+            </a>
+            <a href={`mailto:${org.email}`}>
+              ✉ {org.email.split("@")[0]}@<wbr />
+              {org.email.split("@")[1]}
+            </a>
           </div>
         </div>
       </div>

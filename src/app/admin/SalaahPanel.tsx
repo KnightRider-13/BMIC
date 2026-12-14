@@ -113,19 +113,19 @@ export function SalaahPanel({ set, today, timetable }: { set: MasjidTimes; today
           })}
           <tr className="border-t border-cream-200">
             <th scope="row" className="py-2 pr-2 font-semibold text-forest-900">
-              Zuhr
-              <span className="block text-xs font-normal text-ink/65">Sundays and public holidays</span>
-            </th>
-            <td className="py-2 pr-1.5">{field("HolidayZuhrAthaan", "Holiday Zuhr athaan", "Not set")}</td>
-            <td className="py-2 pr-1.5">{field("HolidayZuhrJamaat", "Holiday Zuhr jamaat", "Not set")}</td>
-          </tr>
-          <tr className="border-t border-cream-200">
-            <th scope="row" className="py-2 pr-2 font-semibold text-forest-900">
               Jumu&apos;ah
               <span className="block text-xs font-normal text-ink/65">Lecture and jamaat</span>
             </th>
             <td className="py-2 pr-1.5">{field("JumuahLecture", "Jumu'ah lecture", "Not set")}</td>
             <td className="py-2 pr-1.5">{field("JumuahJamaat", "Jumu'ah jamaat", "Not set")}</td>
+          </tr>
+          <tr className="border-t border-cream-200">
+            <th scope="row" className="py-2 pr-2 font-semibold text-forest-900">
+              Eid Salaah
+              <span className="block text-xs font-normal text-ink/65">Lecture and salaah. Clear after Eid</span>
+            </th>
+            <td className="py-2 pr-1.5">{field("EidLecture", "Eid lecture", "Not set")}</td>
+            <td className="py-2 pr-1.5">{field("EidJamaat", "Eid salaah", "Not set")}</td>
           </tr>
         </tbody>
       </table>

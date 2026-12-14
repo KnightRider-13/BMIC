@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { mapLink, org } from "@/lib/site";
 import { SpamCheck } from "./SpamCheck";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unchecked";
@@ -63,7 +65,24 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
         className={`modalback${isOpen ? " open" : ""}`}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
-        <div className="modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <div className="modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+          <div className="contact-photo">
+            <Image
+              src="/images/contact-masjid.webp"
+              alt="The minaret of Bosmont Masjid"
+              fill
+              sizes="(min-width: 861px) 340px, 100vw"
+            />
+            <div className="contact-details">
+              <p className="contact-greeting">Assalaamu alaikum</p>
+              <p>We&apos;d love to hear from you.</p>
+              <a href={mapLink} target="_blank" rel="noopener noreferrer">
+                {org.address.replace(", South Africa", "")}
+              </a>
+              <a href={`mailto:${org.email}`}>{org.email}</a>
+            </div>
+          </div>
+          <div className="contact-form">
           <div className="modalhead">
             <h2 id="contact-title">Contact the masjid</h2>
             <button className="close" onClick={close} aria-label="Close">
@@ -127,6 +146,7 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
             </form>
             </>
           )}
+          </div>
         </div>
       </div>
     </ContactContext.Provider>

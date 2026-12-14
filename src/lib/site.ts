@@ -1,12 +1,15 @@
-// Organisation details used across the site and its legal pages.
-// Replace each "to be confirmed" value once the masjid supplies it.
+// Organisation details used across the site and its legal pages, from the legal
+// notice on the masjid's previous website.
 
 export const org = {
   name: "Bosmont Masjid Islamic Centre",
-  npo: "[to be confirmed]",
-  address: "Bosmont, Johannesburg, South Africa. [Full address to be confirmed]",
-  email: "[email to be confirmed]",
+  npo: "191-537",
+  address: "68 Langeberg Ave, Bosmont, Johannesburg, 2093, South Africa",
+  email: "enquiries@bosmontmasjid.co.za",
+  established: 1966,
 };
+
+export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${org.name}, ${org.address}`)}`;
 
 /**
  * Where salaah times and Islamic dates come from. Bosmont Masjid isn't listed on
@@ -19,7 +22,7 @@ export const salaahSettings = {
   latitude: -26.17,
   longitude: 28.03,
   utcOffset: 2, // hours; South Africa has no daylight saving
-  asr: "hanafi" as "hanafi" | "shafi",
+  asr: "shafi" as "hanafi" | "shafi",
 };
 
 /** Minutes from athaan to jamaat, unless the masjid has set a jamaat time on the dashboard. */
@@ -41,10 +44,8 @@ export type ArtIconName =
   | "community"
   | "education"
   | "envelope"
-  | "facebook"
   | "handshake"
   | "heart"
-  | "instagram"
   | "leaf"
   | "learning"
   | "madrasah"
@@ -54,17 +55,13 @@ export type ArtIconName =
   | "quran"
   | "quran-stand"
   | "sadaqah"
-  | "salaah"
-  | "tiktok"
-  | "whatsapp";
+  | "salaah";
 
-/** TODO: the masjid's links, e.g. "https://wa.me/27...". A badge is not clickable until it has one. */
-export const socials: { icon: ArtIconName; label: string; href: string }[] = [
-  { icon: "facebook", label: "Facebook", href: "" },
-  { icon: "instagram", label: "Instagram", href: "" },
-  { icon: "tiktok", label: "TikTok", href: "" },
-  { icon: "whatsapp", label: "WhatsApp", href: "" },
-];
+/** The masjid's pages. Each has its logo in components/Socials.tsx. */
+export const socials = [
+  { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/bosmont.masjid" },
+  { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@BosmontMasjid" },
+] as const;
 
 /**
  * The donations section. The dashboard can change the title, details and
@@ -84,5 +81,9 @@ export const donations = {
   ],
 };
 
-/** TODO: the website's address once it has one, for link previews and the sitemap. */
-export const siteUrl = "https://bosmontmasjid.co.za";
+/**
+ * The website's address, for link previews and the sitemap. This is the preview.
+ * TODO: "https://bosmontmasjid.co.za" when the site moves there; search engines may list it from then on.
+ */
+export const siteUrl = "https://bmic.fahmay17.workers.dev";
+export const isPreview = siteUrl.endsWith(".workers.dev");

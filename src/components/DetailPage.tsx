@@ -32,7 +32,7 @@ export function EventPage({ event, salaah }: { event: EventItem; salaah: MasjidT
   return (
     <DetailLayout
       title={event.title}
-      parent={{ href: "/events#upcoming", label: "Events" }}
+      parent={{ href: "/events", label: "Events & Classes" }}
       image={image}
       banner={isIcon(image) || image.startsWith("/api/") ? photos[0] : image}
       facts={[
@@ -90,7 +90,7 @@ export function ClassPage({ item }: { item: ClassItem }) {
   return (
     <DetailLayout
       title={item.title}
-      parent={{ href: "/classes", label: "Classes" }}
+      parent={{ href: "/events#classes", label: "Events & Classes" }}
       image={item.image}
       banner="/images/hero-palestine.webp"
       facts={[
@@ -126,7 +126,7 @@ export function ClassPage({ item }: { item: ClassItem }) {
           picture={sharePicture(item.image)}
         />
       }
-      back={{ href: "/classes", label: "All Classes" }}
+      back={{ href: "/events#classes", label: "All Classes" }}
     />
   );
 }

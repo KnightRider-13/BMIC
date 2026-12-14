@@ -5,40 +5,41 @@ import { salaahSettings, type ArtIconName } from "./site";
 
 export const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
+  { href: "/events", label: "Events & Classes" },
   { href: "/about", label: "About" },
-  { href: "/classes", label: "Classes" },
   { href: "/salaah-times", label: "Salaah Times" },
   { href: "/islamic-calendar", label: "Calendar" },
-  { href: "/zakaat", label: "Zakaat" },
 ];
 
 export const quickLinks = [
   { href: "/salaah-times", icon: "🕋", label: "Salaah Times" },
-  { href: "/classes", icon: "📖", label: "Islamic Classes" },
+  { href: "/events", icon: "📖", label: "Events & Classes" },
   { href: "/#daily", icon: "📜", label: "Daily Reminder" },
   { href: "/islamic-calendar", icon: "🌙", label: "Islamic Calendar" },
-  { href: "/zakaat", icon: "⚖️", label: "Zakaat" },
   { href: "/#donate", icon: "🤲", label: "Donate" },
   { href: "/#announcements", icon: "📣", label: "Announcements" },
 ];
 
-export type PrayerKey = "fajr" | "sunrise" | "zuhr" | "asr" | "maghrib" | "isha";
-
-/** The times shown in the Salaah section. The times themselves come from api.salaahtimes.co.za. */
-export const prayers: { key: PrayerKey; name: string; icon: string; hint: string; message: string }[] = [
-  { key: "fajr", name: "Fajr", icon: "☾", hint: "Before dawn", message: "The dawn prayer is the first light of the day." },
-  { key: "sunrise", name: "Sunrise", icon: "☼", hint: "Fajr ends", message: "Fajr time ends at sunrise." },
-  { key: "zuhr", name: "Zuhr", icon: "☀", hint: "Midday", message: "The midday prayer." },
-  { key: "asr", name: "Asr", icon: "◉", hint: "Afternoon", message: "The afternoon prayer." },
-  { key: "maghrib", name: "Maghrib", icon: "◒", hint: "Sunset", message: "Prayer at sunset." },
-  { key: "isha", name: "Isha", icon: "✦", hint: "Night", message: "The evening prayer." },
+export const values: { icon: ArtIconName; title: string; text: string }[] = [
+  { icon: "salaah", title: "Ibaadah", text: "Five daily Salaah, Jumu'ah, Eid Salaah, Nikah and Janazah services." },
+  { icon: "education", title: "Knowledge", text: "A secure Madrassah for children, with Hifz, Qur'an, Seerah and weekly Thikr." },
+  { icon: "community", title: "Community", text: "Zakaat distribution, youth programmes, visiting scholars and our yearly fete." },
 ];
 
-export const values: { icon: ArtIconName; title: string; text: string }[] = [
-  { icon: "salaah", title: "Ibaadah", text: "A space for prayer, reflection and spiritual growth." },
-  { icon: "education", title: "Knowledge", text: "Learning and guidance for every generation." },
-  { icon: "community", title: "Community", text: "Care, connection and service to others." },
+/** The other organisations on the masjid's premises. */
+export const neighbours: { name: string; text: string; href: string; logo: string }[] = [
+  {
+    name: "Bosmont Muslim School",
+    text: "Rooted in faith. Growing our community.",
+    href: "https://bosmontmuslimschool.co.za/",
+    logo: "/images/logo-school.webp",
+  },
+  {
+    name: "Bosmont Palestinian Information Centre",
+    text: "Remembrance, education, verified updates and community engagement.",
+    href: "https://www.focustime.africa/",
+    logo: "/images/logo-bpic.webp",
+  },
 ];
 
 // What the dashboard manages. It is kept in the database (see migrations/).
@@ -78,7 +79,7 @@ export const repeats: Record<Repeat, string> = {
 export type DayChange = { day: string; title: string; details: string; time: string; image: string; skip: 0 | 1 };
 
 /** Where events can be held, for the dashboard to choose from. */
-export const places = ["Main Musallah", "Lecture Hall", "Masjid Grounds"];
+export const places = ["Main Musallah", "Community Hall", "Library", "Masjid Grounds"];
 
 export type ClassItem = {
   id: number;

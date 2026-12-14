@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { masjidToday, splitEvents, type EventItem } from "@/lib/content";
 import type { MasjidTimes } from "@/lib/salaah";
 import { useContent } from "@/lib/useContent";
@@ -20,9 +20,17 @@ export function NextEvents() {
   return <EventRow label="upcoming events" items={events?.coming.slice(0, 3)} salaah={salaah} failed={failed} />;
 }
 
-/** The next two weeks, the next three months, then the past year, each on its own screen. */
-export function MasjidEvents({ banner }: { banner?: React.ReactNode }) {
+/**
+ * The next two weeks, the next three months, then the past year, each on its own screen.
+ * The children come before the past events.
+ */
+export function MasjidEvents({ banner, children }: { banner?: React.ReactNode; children?: React.ReactNode }) {
   const { events, salaah, failed } = useEvents();
+  const loaded = !!events;
+  // The events push down what is below them when they load, so go to the link's section again.
+  useEffect(() => {
+    if (loaded && location.hash === "#classes") document.getElementById("classes")?.scrollIntoView();
+  }, [loaded]);
   const onlyLater = events && !events.soon.length && events.later.length > 0;
   return (
     <>
@@ -41,6 +49,7 @@ export function MasjidEvents({ banner }: { banner?: React.ReactNode }) {
           <EventRow label="events in the coming months" items={events.later} salaah={salaah} />
         </Screen>
       )}
+      {children}
       {events && events.past.length > 0 && (
         <Screen title="Past events" className="bg-cream-200/60">
           <EventRow label="past events" items={events.past} salaah={salaah} />
@@ -50,15 +59,17 @@ export function MasjidEvents({ banner }: { banner?: React.ReactNode }) {
   );
 }
 
-function Screen({
+export function Screen({
   id,
   title,
+  text,
   className,
   banner,
   children,
 }: {
   id?: string;
   title: string;
+  text?: string;
   className: string;
   /** The page's banner, on the first screen. */
   banner?: React.ReactNode;
@@ -72,6 +83,7 @@ function Screen({
           {title}
         </h2>
         <Divider className="mt-[1.5svh] justify-center" />
+        {text && <p className="mx-auto mt-[1.5svh] max-w-2xl px-gutter text-center text-ink/70">{text}</p>}
         <div className="mx-auto mt-[4svh] w-full max-w-[90rem] px-gutter">{children}</div>
       </div>
     </section>

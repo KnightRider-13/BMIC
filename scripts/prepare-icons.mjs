@@ -39,7 +39,9 @@ function hslToRgb(h, s, l) {
   return [channel(h + 1 / 3), channel(h), channel(h - 1 / 3)].map((v) => Math.round(v * 255));
 }
 
-for (const file of readdirSync(SRC).filter((f) => f.endsWith(".webp"))) {
+// Social media uses the official logos instead (components/Socials.tsx).
+const unused = ["facebook.webp", "instagram.webp", "tiktok.webp", "whatsapp.webp"];
+for (const file of readdirSync(SRC).filter((f) => f.endsWith(".webp") && !unused.includes(f))) {
   const { data, info } = await sharp(path.join(SRC, file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let i = 0; i < data.length; i += 4) {
     const [h, s, l] = rgbToHsl(data[i], data[i + 1], data[i + 2]);

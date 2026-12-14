@@ -23,10 +23,10 @@ export async function saveSalaah(form: FormData) {
   if (!(await getAdmin())) return SIGNED_OUT;
   const fields = [
     ...salaahNames.flatMap((name) => [`${name}Athaan`, `${name}Jamaat`]),
-    "HolidayZuhrAthaan",
-    "HolidayZuhrJamaat",
     "JumuahLecture",
     "JumuahJamaat",
+    "EidLecture",
+    "EidJamaat",
   ];
   const times = Object.fromEntries(
     fields.map((f) => [f, text(form, f)]).filter(([, time]) => /^([01]\d|2[0-3]):[0-5]\d$/.test(time)),

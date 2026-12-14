@@ -31,7 +31,7 @@ export function EventCard({ event, salaah }: { event: EventItem; salaah: MasjidT
       }
       className="p-4"
       picture={
-        <div className="relative aspect-[16/10] overflow-hidden bg-cream-200 lg:max-h-[26svh] lg:w-full">
+        <div className="relative aspect-[16/10] overflow-hidden bg-cream-200 lg:max-h-[min(26svh,46svh_-_11rem)] lg:w-full">
           <Image
             src={image}
             unoptimized={image.startsWith("/api/")}

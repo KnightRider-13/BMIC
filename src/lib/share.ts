@@ -75,17 +75,17 @@ const timeNames: [keyof MasjidTimes, string][] = [
     [`${key}Athaan`, `${name} athaan`] as [keyof MasjidTimes, string],
     [`${key}Jamaat`, `${name} jamaat`] as [keyof MasjidTimes, string],
   ]),
-  ["HolidayZuhrAthaan", "Zuhr athaan (Sundays & public holidays)"],
-  ["HolidayZuhrJamaat", "Zuhr jamaat (Sundays & public holidays)"],
   ["JumuahLecture", "Jumu'ah lecture"],
   ["JumuahJamaat", "Jumu'ah jamaat"],
+  ["EidLecture", "Eid lecture"],
+  ["EidJamaat", "Eid salaah"],
 ];
 
 /** "Fajr jamaat: 04:15 → 04:30" for each time that is different. */
 export function salaahChanges(before: MasjidTimes, after: MasjidTimes) {
   // Without a time of its own, a daily salaah follows the local times; the others aren't shown.
   const show = (key: keyof MasjidTimes, time?: string) =>
-    time || (key.startsWith("Holiday") || key.startsWith("Jumuah") ? "not set" : "local time");
+    time || (key.startsWith("Jumuah") || key.startsWith("Eid") ? "not set" : "local time");
   return timeNames
     .filter(([key]) => (before[key] ?? "") !== (after[key] ?? ""))
     .map(([key, name]) => `${name}: ${show(key, before[key])} → ${show(key, after[key])}`);

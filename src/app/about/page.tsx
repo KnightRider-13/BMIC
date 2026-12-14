@@ -25,12 +25,12 @@ export default function AboutPage() {
               </h2>
               <Divider className="mt-[1.5svh]" />
               <p className="mt-[2svh] leading-relaxed text-ink/80">
-                {org.name} is a place for worship, learning, service and belonging. We strive to nurture faith,
-                support families, welcome our neighbours and build a connected community through meaningful
-                programmes and shared purpose.
+                {org.name} has been the spiritual heart of Bosmont since {org.established}, with space for about 800
+                men and 300 women. Our facilities include the main masjid, a secure Madrassah complex, a community
+                hall, a library and wudhu facilities.
               </p>
               <div className="mt-[3svh] flex flex-wrap gap-3">
-                <Link href="/classes" className="btn-red">
+                <Link href="/events#classes" className="btn-red">
                   Explore our classes <Icon name="arrow" className="h-4 w-4" />
                 </Link>
                 <Link

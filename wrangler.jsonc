@@ -11,8 +11,7 @@
     {
       "binding": "DB",
       "database_name": "bmic",
-      // Replace with the id `npx wrangler d1 create bmic` prints, before the first deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ba2e1b0e-d1d8-48c3-99a7-3ceb9773dd50",
       "preview_database_id": "local"
     }
   ]

@@ -45,7 +45,7 @@ export type SalaahName = (typeof salaahNames)[number];
 
 /** Times the masjid has set itself, as "13:15". One that is missing is automatic. */
 export type MasjidTimes = Partial<
-  Record<`${SalaahName | "HolidayZuhr"}${"Athaan" | "Jamaat"}` | "JumuahLecture" | "JumuahJamaat", string>
+  Record<`${SalaahName}${"Athaan" | "Jamaat"}` | `${"Jumuah" | "Eid"}${"Lecture" | "Jamaat"}`, string>
 >;
 
 /** When a salaah's time starts and ends. Isha's end is the next morning, past 1440. */
@@ -68,9 +68,6 @@ export function masjidSalaah(t: DayTimes, set: MasjidTimes, name: SalaahName) {
   const athaan = ownAthaan ? parseTime(ownAthaan) : salaahWindow(t, name).start;
   return { athaan, jamaat: ownJamaat ? parseTime(ownJamaat) : athaan + jamaatDelay[name] };
 }
-
-/** Setting even one time, Jumu'ah included, means the masjid is happy with the rest. */
-export const hasOwnTimes = (set: MasjidTimes) => Object.values(set).some(Boolean);
 
 /**
  * Salaah times move with the seasons, so a fixed time can end up too early or

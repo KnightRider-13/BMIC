@@ -67,7 +67,8 @@ export function SalaahTracker({ timetable }: { timetable: Timetable }) {
   // Every salaah is on the sun's path, with Fajr before it rises and Isha after it has set.
   // Fajr ends at sunrise and Asr at sunset; the others end when the next salaah comes in.
   const asr = asrOf(times);
-  const nextFajr = time < times.fajr ? times.fajr : timesFor(timetable, date + 86400000).fajr + 1440;
+  const tomorrow = timesFor(timetable, date + 86400000);
+  const nextFajr = time < times.fajr ? times.fajr : tomorrow.fajr + 1440;
   const spots = [
     { name: "Fajr", start: times.fajr, end: times.sunrise, ...arc(ENDS) },
     { name: "Zuhr", start: times.zuhr, end: asr, ...sunAt(times.zuhr) },
@@ -154,7 +155,7 @@ export function SalaahTracker({ timetable }: { timetable: Timetable }) {
         </div>
 
         <div className="tracker-panel">
-          <SalaahBoard clock={clock} times={clock && times} hijriDates={hijriDates} />
+          <SalaahBoard clock={clock} times={clock && times} tomorrow={tomorrow} hijriDates={hijriDates} />
         </div>
       </div>
     </section>

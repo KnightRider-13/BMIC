@@ -4,7 +4,7 @@ import "./globals.css";
 import { ContactProvider } from "@/components/ContactModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { org, siteUrl } from "@/lib/site";
+import { isPreview, org, siteUrl } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,6 +17,7 @@ const amiri = Amiri_Quran({ variable: "--font-arabic", subsets: ["arabic"], weig
 export const metadata: Metadata = {
   // Where pictures in link previews are, wherever the page was opened.
   metadataBase: new URL(siteUrl),
+  ...(isPreview && { robots: { index: false, follow: false } }),
   openGraph: {
     siteName: org.name,
     type: "website",

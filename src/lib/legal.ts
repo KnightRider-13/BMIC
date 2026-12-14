@@ -1,11 +1,11 @@
-// The masjid's policies, adapted from a reference masjid's documents. Details still to be
-// confirmed come from `org` in lib/site.ts. Each line is a paragraph: "# " starts a section, "## " a sub-heading, "- " and "1. " lists.
+// The masjid's policies, adapted from a reference masjid's documents and the legal notice and
+// privacy policy on the masjid's previous website. The organisation's details come from `org` in lib/site.ts. Each line is a paragraph: "# " starts a section, "## " a sub-heading, "- " and "1. " lists.
 
 import { org } from "./site";
 
 export type LegalPage = { title: string; text: string };
 
-export const legalDate = "Last updated 6 December 2026";
+export const legalDate = "Last updated 14 December 2026";
 
 export const privacy: LegalPage = {
   title: "Privacy Policy",
@@ -37,10 +37,11 @@ Information reasonably necessary to assess and administer assistance, which may 
 ## 4.6 Volunteer, employee and supplier information
 Contact details, qualifications, relevant experience, references where appropriate, role information, contractual records and reimbursement information.
 ## 4.7 Website and technical information
-Depending on website functionality, IP address, browser and device information, operating system, pages visited, access dates and times, cookies and similar technical information.
+Depending on website functionality, IP address, browser and device information, operating system, the page that referred you, pages visited, access dates and times, cookies and similar technical information. Some of this is recorded automatically in server logs when you visit.
 
 # 5. How Information Is Collected
 Information may be collected through website contact forms, class registration, donation forms, event registration, welfare applications, volunteer applications, physical forms, direct telephone/email/messaging communications, donation records and lawful third-party sources. Where information is obtained indirectly, we will take reasonably practicable steps to comply with POPIA notification requirements.
+When you use the contact form, we use the details you enter to answer your question and any follow-up questions. We do not share them without your permission unless the law requires or allows it.
 
 # 6. Purposes of Processing
 We process information for defined and lawful purposes, including Masjid administration, religious activities, class administration, communication, event organisation, donation and fundraising administration, designated project funds, welfare assessments, volunteer administration, accounting, audit, website security, responding to requests, legal compliance and protecting legitimate rights. Information will not be used for an incompatible purpose unless further processing is permitted by POPIA.
@@ -64,22 +65,23 @@ Information may be shared where lawful and necessary with authorised office-bear
 Some email, hosting, cloud or other digital services may process information outside South Africa. Transfers will only occur where a condition in section 72 of POPIA is met, such as adequate protection in the recipient jurisdiction or another permitted basis. Appropriate contractual safeguards will be used where necessary.
 
 # 13. Cookies and Website Tracking
-The website may use essential cookies for functionality and security, and optional cookies or similar technologies for preferences or analytics if enabled. Where required, appropriate notice and consent mechanisms will be used for non-essential tracking. Users can manage cookies through browser settings, although disabling some cookies may affect functionality. At present the website does not use advertising or tracking cookies. To show salaah times and Islamic dates, your browser connects to api.salaahtimes.co.za, and to show Islamic occasions and gold and silver prices for the zakaat calculator, it connects to ummahapi.com. These services, and the provider that hosts the website, receive your IP address when your browser connects to them. The zakaat calculator works on your device: amounts you enter are not sent or stored. The website may store a copy of the Islamic calendar in your browser so that it loads faster on your next visit.
+The website may use essential cookies for functionality and security, and optional cookies or similar technologies for preferences or analytics if enabled. Where required, appropriate notice and consent mechanisms will be used for non-essential tracking. Users can manage cookies through browser settings, although disabling some cookies may affect functionality. At present the website does not use advertising, analytics or tracking cookies. An essential cookie keeps authorised administrators signed in. The contact form uses Cloudflare Turnstile to tell people from automated spam: when you open the form, your browser connects to Cloudflare, which receives your IP address and technical information about your browser. To show Islamic dates, your browser connects to api.salaahtimes.co.za, and to show Islamic occasions and gold and silver prices for the zakaat calculator, it connects to ummahapi.com. These services, and the provider that hosts the website, receive your IP address when your browser connects to them. The zakaat calculator works on your device: amounts you enter are not sent or stored. The website may store a copy of the Islamic calendar in your browser so that it loads faster on your next visit.
 
 # 14. Security Safeguards
-The Organisation will implement reasonable technical and organisational safeguards appropriate to the information and risks. Measures may include restricted access, password controls, secure storage, backups, confidentiality obligations, secure disposal, website security and appropriate operator controls. Access to sensitive information will be limited to people who need it for authorised duties. No electronic system can be guaranteed completely secure.
+The Organisation will implement reasonable technical and organisational safeguards appropriate to the information and risks. Measures may include restricted access, password controls, secure storage, backups, confidentiality obligations, secure disposal, website security and appropriate operator controls. Access to sensitive information will be limited to people who need it for authorised duties. The website is served over an encrypted (HTTPS) connection. Information sent over the internet, such as by email, may still be exposed to security risks, and no electronic system can be guaranteed completely secure.
 
 # 15. Security Compromises
 Where there are reasonable grounds to believe that personal information has been accessed or acquired by an unauthorised person, the Organisation will follow section 22 of POPIA. It will investigate, contain and assess the incident, identify affected information and people, take mitigation steps, keep appropriate records and notify the Information Regulator and affected data subjects as soon as reasonably possible in accordance with the Act and any lawful directions. Operators must notify the Organisation immediately of a suspected compromise.
 
 # 16. Retention and Destruction
-Information will not be retained longer than necessary for its collection purpose unless retention is required or authorised by law, including for accounting, audit, employment, educational, welfare, regulatory or legal-claims purposes. When no longer required, information will be securely destroyed, deleted or de-identified in a manner that prevents unauthorised reconstruction, subject to lawful backup and archival requirements.
+Contact-form messages are kept until your enquiry has been dealt with, you ask us to delete them or you withdraw your consent, unless the law requires us to keep them for longer. Other information will not be retained longer than necessary for its collection purpose unless retention is required or authorised by law, including for accounting, audit, employment, educational, welfare, regulatory or legal-claims purposes. When no longer required, information will be securely destroyed, deleted or de-identified in a manner that prevents unauthorised reconstruction, subject to lawful backup and archival requirements.
 
 # 17. Data Subject Rights
-Subject to POPIA and other applicable laws, individuals may request confirmation of whether we hold their information, access to it, correction or deletion where legally permissible, object to certain processing, withdraw consent where applicable, object to direct marketing and lodge a complaint with the Information Regulator. Requests may be sent to ${org.email}. We may reasonably verify identity and may retain information where law requires or permits retention. PAIA procedures may apply to formal record-access requests.
+Subject to POPIA and other applicable laws, individuals may request confirmation of whether we hold their information, access to it, correction or deletion where legally permissible, object to certain processing, withdraw consent where applicable, object to direct marketing and lodge a complaint with the Information Regulator. Requests may be sent to ${org.email}; an informal email is enough to withdraw consent, and withdrawal does not affect processing that was lawful before it. Confirming whether we hold your information is free of charge. We may reasonably verify identity and may retain information where law requires or permits retention. PAIA procedures may apply to formal record-access requests.
 
 # 18. Direct Marketing
 Electronic direct marketing will be conducted in accordance with section 69 of POPIA. Where prior consent is required, it will be obtained. Individuals may object or unsubscribe using the mechanism provided or by contacting the Organisation. Essential administrative, educational and transactional communications may continue where another lawful basis exists.
+The contact details published on this website may not be used to send us unsolicited advertising or promotional material.
 
 # 19. Photographs, Videos and Publications
 Photographs, videos and recordings identifying individuals may constitute personal information. The Organisation will use and publish such material only where an appropriate lawful basis exists and will apply additional safeguards for children. Concerns may be sent to the Organisation using the contact details below.
@@ -124,104 +126,111 @@ Organisation: ${org.name}
 NPO Registration Number: ${org.npo}
 Physical address: ${org.address}
 Email: ${org.email}
+Established: ${org.established}
 The Organisation operates for religious, educational, charitable and community purposes. Its income and resources must be applied in accordance with its lawful objectives, founding document and South African law. NPO registration does not automatically establish PBO status, income-tax exemption or authority to issue section 18A tax-deductible receipts.
 
 # 3. Website Access and Acceptable Use
 Users must use the website lawfully and responsibly. Users may not use it for unlawful, fraudulent or deceptive purposes; attempt unauthorised access; introduce malicious code; interfere with security or operations; submit false information; impersonate another person; distribute spam or harassment; collect other users' information without authority; or misuse the Organisation's name, logo or materials. The Organisation may restrict access where reasonably necessary to protect its systems, users or legitimate interests.
 
-# 4. Religious Activities and Masjid Services
+# 4. General Information Only
+This website provides information about the Masjid, including salaah times, services, Madrassah and education, community outreach, events, announcements and donations, for general information and community benefit. Its religious, educational and community content, including the zakaat calculator, is not legal, financial, medical or other professional advice. For specific matters, please consult a qualified professional or the Masjid committee.
+
+# 5. Salaah Times
+Salaah times on this website are a guide only. Unless the Masjid has set its own times, they are start times for Johannesburg from salaahtimes.co.za or calculated by the website. Times may vary. Please confirm jamaat, Jumu'ah and Ramadaan times with the Masjid's notice board or announcements. To the extent permitted by law, the Organisation is not liable for reliance on the times displayed here.
+
+# 6. Religious Activities and Masjid Services
 Activities may include congregational Salaah, Jumu'ah, lectures, Qur'an study, dhikr, religious gatherings, community outreach and educational programmes. Participants must behave respectfully and observe reasonable rules concerning use of premises, conduct, safety, facilities and respect for worshippers and educators. The Organisation may regulate access where reasonably necessary for safety, security, administration or preservation of the religious environment, subject to applicable law.
 
-# 5. Class Registration and Educational Programmes
+# 7. Class Registration and Educational Programmes
 Classes may be offered for children, youth and adults. Parents or guardians registering children must provide accurate information, emergency contacts and relevant information necessary for safety, notify the class coordinator of changes and comply with registration procedures and applicable programme arrangements.
-## 5.1 Student conduct
+## 7.1 Student conduct
 Students are expected to respect educators and fellow students, observe reasonable classroom rules and treat facilities and materials responsibly.
-## 5.2 Parent and guardian responsibilities
+## 7.2 Parent and guardian responsibilities
 Parents or guardians remain responsible for children's care outside periods and arrangements during which the Organisation has expressly assumed supervision. Relevant collection, emergency and safety arrangements must be communicated.
-## 5.3 Programme changes
+## 7.3 Programme changes
 The Organisation may reasonably adjust class schedules, educators, locations or programme arrangements and will make reasonable efforts to notify affected families of material changes.
-## 5.4 Child protection
+## 7.4 Child protection
 The Organisation will promote a safe and respectful learning environment and address safeguarding concerns in accordance with South African law and its safeguarding procedures. No provision limits statutory child protections.
 
-# 6. Donations and Charitable Contributions
-The Organisation accepts voluntary donations for its lawful religious, educational, operational, welfare and community-development objectives. Donations may be made by EFT/bank transfer or cash recorded through administrative processes.
-## 6.1 Voluntary nature
+# 8. Donations and Charitable Contributions
+The Organisation accepts voluntary donations for its lawful religious, educational, operational, welfare and community-development objectives. Donations may be made by EFT/bank transfer or cash recorded through administrative processes. Donation queries may be sent to ${org.email}.
+## 8.1 Voluntary nature
 Unless a separate agreement states otherwise, donations are voluntary and do not create ownership, governance, investment or financial-return rights.
-## 6.2 Donation records
+## 8.2 Donation records
 The Organisation may record donor details, amounts, dates, payment references, allocations and information required for accounting, audit and reporting. Donors should retain proof of payment.
-## 6.3 Cash donations
+## 8.3 Cash donations
 Cash donations may be recorded through authorised administrative procedures. Receipts or acknowledgements may be issued where practical.
-## 6.4 Designated donations
+## 8.4 Designated donations
 Where a donation is designated for a specific project or purpose, the Organisation will take reasonable steps to administer it consistently with that designation, subject to law, its founding document and donor conditions. If the purpose becomes impossible, unlawful or impracticable, an alternative will be considered in accordance with law and relevant donor terms, with communication to donors where appropriate.
-## 6.5 Mistaken or duplicate payments
+## 8.5 Mistaken or duplicate payments
 A donor should promptly contact ${org.email} with proof and payment references. The Organisation will investigate and determine appropriate corrective action, taking account of banking procedures, applicable law and fund restrictions. Not every donation can be reversed or refunded.
-## 6.6 Tax treatment
+## 8.6 Tax treatment
 NPO registration does not automatically authorise section 18A receipts. Such receipts may only be issued if the Organisation has the required SARS approval and the donation qualifies under the Income Tax Act. Donors should not assume tax deductibility unless confirmed.
 
-# 7. Designated Project Funds
+# 9. Designated Project Funds
 The Organisation may fundraise for specific projects, such as the maintenance, improvement or development of Masjid facilities or particular community initiatives. Contributions designated for a project will be administered for the communicated project purposes, subject to law, the founding document and donor conditions. The Organisation will endeavour to record contributions, maintain financial records, apply funds to authorised expenditure, maintain oversight and provide reasonable updates. Project expenses may include materials, labour, professional services, permits, infrastructure, planning and other legitimate project costs. If the project is delayed, changed, suspended or cannot proceed, the Organisation will determine an appropriate course in accordance with law and donor restrictions. No particular completion date or outcome is guaranteed.
 
-# 8. Financial Transparency
+# 10. Financial Transparency
 The Organisation will endeavour to maintain appropriate records of income, expenditure, donations and other financial activities in accordance with its legal obligations and founding document. This may include donation records, bank and accounting records, expenditure monitoring, payment authorisations and supporting documentation.
 
-# 9. Welfare and Community Assistance
+# 11. Welfare and Community Assistance
 Assistance may include food, essential supplies, financial assistance, emergency relief and other authorised support, depending on available resources and programme criteria. Applicants must provide accurate information and reasonable supporting documents. Applications may be assessed according to need, resources, programme criteria and donor restrictions. An application does not create an automatic entitlement. Decisions may include approval, refusal, deferral or limitation. Welfare information will be handled confidentially and accessed only by authorised persons.
 
-# 10. Events, Classes and Programmes
+# 12. Events, Classes and Programmes
 Where registration is required, participants must provide accurate information and comply with applicable requirements. The Organisation may amend dates, times, venues or content, limit attendance, postpone or cancel activities where reasonably necessary. Where a participant has paid a fee or other consideration for a specific service, cancellations, refunds or rescheduling will be handled in accordance with the relevant agreement and applicable consumer law.
 
-# 11. Volunteers
+# 13. Volunteers
 Volunteers may assist with Masjid administration, religious and educational programmes, fundraising, welfare, events and projects. Volunteers must act honestly, follow reasonable instructions, protect confidential information, respect beneficiaries and students, use resources responsibly and comply with safety requirements. Volunteering does not automatically establish employment; however, the legal substance of an arrangement, not its label, determines whether employment legislation applies.
 
-# 12. Masjid Premises
+# 14. Masjid Premises
 Users must respect the premises, equipment, furnishings and religious environment. Damage, misuse, unlawful or disruptive conduct, interference with religious activities, unauthorised use of facilities and unauthorised commercial or fundraising activity are prohibited. Reasonable facility rules and access restrictions may apply.
 
-# 13. Photography and Recordings
+# 15. Photography and Recordings
 Photographs, videos and recordings may identify individuals and constitute personal information. Their collection and publication will be handled under the Organisation's Privacy Policy and POPIA. Appropriate lawful bases and additional safeguards will apply, particularly for children. These Terms do not constitute blanket consent.
 
-# 14. Intellectual Property
-Unless otherwise indicated, the Organisation's name, logo, branding, original website content, graphics, publications, photographs and other original materials are owned by or lawfully used by the Organisation. They may not be reproduced, modified, distributed or commercially exploited without permission or another lawful basis. This does not restrict statutory copyright exceptions or third-party rights.
+# 16. Intellectual Property
+Unless otherwise indicated, the Organisation's name, logo, branding, original website content, graphics, publications, photographs and other original materials are owned by or lawfully used by the Organisation. Except for personal, non-commercial use, they may not be copied, reproduced, modified, distributed or commercially exploited without the Organisation's prior written permission or another lawful basis. This does not restrict statutory copyright exceptions or third-party rights.
 
-# 15. Third-Party Links
-External websites, social media, financial institutions and service providers operate independently and may have separate terms and privacy practices. Users should review those terms. The Organisation does not automatically endorse or accept responsibility for independent third-party content, availability or practices.
+# 17. Third-Party Links
+External websites, social media (including Facebook and YouTube), financial institutions and service providers operate independently and may have separate terms and privacy practices. Users should review those terms, and follow external links at their own risk. The Organisation does not automatically endorse or accept responsibility for independent third-party content, availability or practices.
 
-# 16. Website Availability
+# 18. Website Availability
 The Organisation endeavours to maintain a reliable website but does not guarantee uninterrupted or error-free operation. Access may be interrupted by maintenance, technical or hosting issues, connectivity, security incidents, third-party outages or circumstances beyond reasonable control. Website features may be updated, modified, suspended or discontinued where reasonably necessary.
 
-# 17. Limitation of Liability
-Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited. To the extent permitted by law, the Organisation is not responsible for losses arising solely from temporary website unavailability, third-party websites, incorrect user-supplied information, third-party misuse or events beyond reasonable control. The Organisation does not exclude liability for fraud, wilful misconduct, gross negligence or any liability where exclusion would be unlawful. Statutory consumer rights remain unaffected.
+# 19. Limitation of Liability
+Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited. To the extent permitted by law, the Organisation is not responsible for losses arising solely from temporary website unavailability, third-party websites, incorrect user-supplied information, third-party misuse or events beyond reasonable control, or for indirect or consequential loss arising from use of, interruption of or reliance on information on this website. The Organisation does not exclude liability for fraud, wilful misconduct, gross negligence or any liability where exclusion would be unlawful. Statutory consumer rights remain unaffected.
 
-# 18. Indemnity
+# 20. Indemnity
 To the extent permitted by law, users are responsible for losses or claims directly arising from their unlawful use of the website, deliberate misconduct or infringement of another person's legal rights. This does not apply to the extent loss results from the Organisation's own unlawful conduct or where an indemnity is prohibited by law.
 
-# 19. Force Majeure
+# 21. Force Majeure
 The Organisation will not be regarded as having breached these Terms solely because performance is prevented or delayed by circumstances beyond reasonable control, including natural disasters, severe weather, public emergencies, government restrictions, civil disturbances, infrastructure failures or widespread power and telecommunications interruptions. Reasonable steps will be taken to mitigate effects and resume activities where practicable.
 
-# 20. Complaints and Disputes
+# 22. Complaints and Disputes
 Concerns may be submitted to ${org.email}. The Organisation will endeavour to acknowledge, review and respond appropriately. Islamic principles of reconciliation, fairness and justice inform dispute resolution. Where voluntarily agreed, mediation may be considered. Nothing prevents a person from exercising statutory rights, approaching a regulator or seeking relief from a competent South African court.
 
-# 21. Shariah Principles
+# 23. Shariah Principles
 The Organisation seeks to act in accordance with Amanah (trust), Sidq (truthfulness), Adl (justice), Ihsan (excellence) and Hifz al-Maal (protection of wealth). Donations, resources and confidential information must be handled responsibly. These principles guide ethical and religious conduct and supplement South African law. Mandatory South African legislation prevails where an internal practice conflicts with it.
 
-# 22. Privacy
+# 24. Privacy
 Personal information is governed by the Organisation's separate Privacy Policy and POPIA. Acknowledging these Terms does not replace any separate consent or authorisation required by law.
 
-# 23. Changes
-The Organisation may update these Terms to reflect legal, operational, programme or website changes. The current version and effective date will be published on the website. Material changes will be communicated where appropriate or legally required. Changes do not retrospectively remove accrued rights or override mandatory protections.
+# 25. Changes
+The Organisation may update these Terms to reflect legal, operational, programme or website changes. The current version and effective date will be published on the website. Material changes will be communicated where appropriate or legally required. Continued use of the website after a change means you accept the updated Terms. Changes do not retrospectively remove accrued rights or override mandatory protections.
 
-# 24. Severability
+# 26. Severability
 If a provision is unlawful, invalid or unenforceable, it will be severed or limited to the extent necessary and the remaining lawful provisions will continue.
 
-# 25. Governing Law
+# 27. Governing Law
 These Terms are governed by South African law. Disputes are subject to the competent courts of South Africa, subject to applicable jurisdictional rules and statutory rights.
 
-# 26. Contact
+# 28. Contact
 ${org.name}
 NPO Registration Number: ${org.npo}
 ${org.address}
 ${org.email}
 
-# 27. Acknowledgement
+# 29. Acknowledgement
 By accessing the website, submitting a registration form or participating in an activity governed by these Terms, you acknowledge that you have had an opportunity to review them. Any separate class, welfare, event, volunteer or donation agreement must be read together with these Terms. Nothing waives rights that cannot lawfully be waived under South African law.
 `,
 };

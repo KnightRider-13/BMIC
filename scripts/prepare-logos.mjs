@@ -1,6 +1,6 @@
 // Makes the web versions of the school's and the BPIC's logos, without the empty space around them.
 //
-//   node scripts/prepare-logos.mjs <folder with the two logos>
+//   node scripts/prepare-logos.mjs originals/public-images
 
 import path from "node:path";
 import sharp from "sharp";

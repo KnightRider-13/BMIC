@@ -44,3 +44,6 @@ next-env.d.ts
 /.open-next/
 /.wrangler/
 .dev.vars*
+
+# originals of the pictures, before they were made smaller for the website
+/originals/

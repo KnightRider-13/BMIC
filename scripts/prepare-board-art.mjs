@@ -1,6 +1,6 @@
 // Cuts the gold calligraphy at the top of the times board out of its pale background.
 //
-//   node scripts/prepare-board-art.mjs <folder with the three "Salaah Board" images>
+//   node scripts/prepare-board-art.mjs originals/public-images
 
 import path from "node:path";
 import sharp from "sharp";

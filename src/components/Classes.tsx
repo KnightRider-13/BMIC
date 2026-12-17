@@ -40,7 +40,7 @@ function ClassCard({ item: c }: { item: ClassItem }) {
           <>
             {(c.teacher || c.phone) && (
               <p className="mb-3 flex items-center gap-3">
-                <ArtIcon name="people" className="h-7 w-7" />
+                <ArtIcon name="people" tone="dark" className="h-7 w-7" />
                 <span>
                   {c.teacher && <span className="block">{c.teacher}</span>}
                   {c.phone && (

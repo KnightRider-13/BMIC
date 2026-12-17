@@ -210,7 +210,7 @@ function DetailLayout({
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                className={isIcon(image) ? "object-contain p-[12%]" : "object-cover"}
+                className={isIcon(image) ? "object-contain p-[22%]" : "object-cover"}
               />
               <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold-500/40" />
             </div>

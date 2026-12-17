@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { legalNav, mapLink, org } from "@/lib/site";
+import { ArtIcon } from "./ArtIcon";
 import { ContactLink } from "./ContactModal";
 import { FooterLogo } from "./FooterLogo";
 import { Socials } from "./Socials";
@@ -30,7 +31,6 @@ export function SiteFooter() {
           <h4>Community</h4>
           <div className="footerlinks">
             <Link href="/#donate">Donations</Link>
-            <Link href="/#announcements">Announcements</Link>
             <ContactLink>Contact</ContactLink>
           </div>
         </div>
@@ -42,11 +42,15 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              📍 68 Langeberg Ave, Bosmont
+              <ArtIcon name="pin" tone="dark" />
+              68 Langeberg Ave, Bosmont
             </a>
             <a href={`mailto:${org.email}`}>
-              ✉ {org.email.split("@")[0]}@<wbr />
-              {org.email.split("@")[1]}
+              <ArtIcon name="envelope" tone="dark" />
+              <span>
+                {org.email.split("@")[0]}@<wbr />
+                {org.email.split("@")[1]}
+              </span>
             </a>
           </div>
         </div>

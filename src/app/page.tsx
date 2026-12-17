@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AnnouncementList } from "@/components/AnnouncementList";
 import { Announcements } from "@/components/Announcements";
+import { ArtIcon } from "@/components/ArtIcon";
 import { DailyReminder } from "@/components/DailyReminder";
 import { Donate } from "@/components/Donate";
 import { EventsAndClasses } from "@/components/EventsAndClasses";
@@ -63,7 +63,9 @@ export default function Home() {
         <div className="quickin">
           {quickLinks.map((q) => (
             <a key={q.href} href={q.href}>
-              <span className="ic">{q.icon}</span>
+              <span className="ic">
+                <ArtIcon name={q.icon} tone="text" />
+              </span>
               {q.label}
             </a>
           ))}
@@ -149,20 +151,6 @@ export default function Home() {
             </p>
           </div>
           <Donate />
-        </Reveal>
-      </section>
-
-      {/* Announcements */}
-      <section className="announcement" id="announcements">
-        <Reveal>
-          <div className="sectionhead">
-            <div>
-              <div className="kicker">What&apos;s new</div>
-              <h2>Announcements</h2>
-            </div>
-            <p className="sub">Important updates and notices from your masjid, in one place.</p>
-          </div>
-          <AnnouncementList />
         </Reveal>
       </section>
     </main>

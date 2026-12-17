@@ -65,7 +65,7 @@ export function Dashboard({
                     t.name === tab ? "bg-white text-forest-900" : "text-white/85 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <ArtIcon name={t.icon} className="h-6 w-6 shrink-0 lg:h-7 lg:w-7" />
+                  <ArtIcon name={t.icon} tone={t.name === tab ? "light" : "dark"} className="h-6 w-6 shrink-0 lg:h-7 lg:w-7" />
                   {t.name}
                 </button>
               ))}

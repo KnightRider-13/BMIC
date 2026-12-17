@@ -35,27 +35,8 @@ export const legalNav = [
   { href: "/paia-manual", label: "PAIA Manual" },
 ];
 
-/** Icons from the site's artwork, in public/icons (see scripts/prepare-icons.mjs). */
-export type ArtIconName =
-  | "announcement"
-  | "arabic"
-  | "calendar"
-  | "calendar-clock"
-  | "community"
-  | "education"
-  | "envelope"
-  | "handshake"
-  | "heart"
-  | "leaf"
-  | "learning"
-  | "madrasah"
-  | "mosque"
-  | "people"
-  | "pin"
-  | "quran"
-  | "quran-stand"
-  | "sadaqah"
-  | "salaah";
+/** The names of the site's icons (drawn in lib/icons.ts). */
+export type { IconName as ArtIconName } from "./icons";
 
 /** The masjid's pages. Each has its logo in components/Socials.tsx. */
 export const socials = [

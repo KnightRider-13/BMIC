@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { mapLink, org } from "@/lib/site";
+import { ArtIcon } from "./ArtIcon";
 import { SpamCheck } from "./SpamCheck";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unchecked";
@@ -67,19 +68,32 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
       >
         <div className="modal contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
           <div className="contact-photo">
+            {/* Tall beside the form, wide across the top of it on phones. */}
             <Image
               src="/images/contact-masjid.webp"
-              alt="The minaret of Bosmont Masjid"
+              alt="The minaret of Bosmont Masjid, with the flag of Palestine"
               fill
-              sizes="(min-width: 861px) 340px, 100vw"
+              sizes="340px"
+              className="contact-photo-tall"
+            />
+            <Image
+              src="/images/contact-masjid-wide.webp"
+              alt="The minaret of Bosmont Masjid, with the flag of Palestine"
+              fill
+              sizes="100vw"
+              className="contact-photo-wide"
             />
             <div className="contact-details">
               <p className="contact-greeting">Assalaamu alaikum</p>
               <p>We&apos;d love to hear from you.</p>
               <a href={mapLink} target="_blank" rel="noopener noreferrer">
-                {org.address.replace(", South Africa", "")}
+                <ArtIcon name="pin" tone="dark" />
+                68 Langeberg Ave, Bosmont
               </a>
-              <a href={`mailto:${org.email}`}>{org.email}</a>
+              <a href={`mailto:${org.email}`}>
+                <ArtIcon name="envelope" tone="dark" />
+                {org.email}
+              </a>
             </div>
           </div>
           <div className="contact-form">

@@ -11,13 +11,12 @@ export const navLinks = [
   { href: "/islamic-calendar", label: "Calendar" },
 ];
 
-export const quickLinks = [
-  { href: "/salaah-times", icon: "🕋", label: "Salaah Times" },
-  { href: "/events", icon: "📖", label: "Events & Classes" },
-  { href: "/#daily", icon: "📜", label: "Daily Reminder" },
-  { href: "/islamic-calendar", icon: "🌙", label: "Islamic Calendar" },
-  { href: "/#donate", icon: "🤲", label: "Donate" },
-  { href: "/#announcements", icon: "📣", label: "Announcements" },
+export const quickLinks: { href: string; icon: ArtIconName; label: string }[] = [
+  { href: "/salaah-times", icon: "salaah", label: "Salaah Times" },
+  { href: "/events", icon: "calendar", label: "Events & Classes" },
+  { href: "/#daily", icon: "quran", label: "Daily Reminder" },
+  { href: "/islamic-calendar", icon: "crescent", label: "Islamic Calendar" },
+  { href: "/#donate", icon: "sadaqah", label: "Donate" },
 ];
 
 export const values: { icon: ArtIconName; title: string; text: string }[] = [
@@ -126,6 +125,8 @@ export const icons = [
   "feeding",
   "sadaqah",
   "announcement",
+  "quran-stand",
+  "crescent",
 ].map((name) => `/icons/${name}.webp`);
 
 export const isIcon = (image: string) => image.startsWith("/icons/");

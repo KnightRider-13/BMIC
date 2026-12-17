@@ -70,7 +70,7 @@ export default function AboutPage() {
                 key={v.title}
                 className="rounded-3xl border border-gold-500/25 bg-forest-950/40 px-8 py-[3.5svh] backdrop-blur-sm"
               >
-                <ArtIcon name={v.icon} className="mx-auto h-[clamp(4rem,11svh,6rem)] w-[clamp(4rem,11svh,6rem)]" />
+                <ArtIcon name={v.icon} tone="dark" className="mx-auto h-[clamp(4rem,11svh,6rem)] w-[clamp(4rem,11svh,6rem)]" />
                 <h3 className="mt-[2svh] font-display text-2xl font-bold text-white">{v.title}</h3>
                 <p className="mt-2 text-cream-100/75">{v.text}</p>
               </div>

@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useContent } from "@/lib/useContent";
-import { ArtIcon } from "./ArtIcon";
-import { Icon } from "./Icon";
 
 const SECONDS_EACH = 6;
 
@@ -19,23 +17,13 @@ export function Announcements() {
   const at = (n: number) => ((n % count) + count) % count;
 
   useEffect(() => {
-    if (count < 2 || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Still taking turns when motion is reduced, without the slide: there is no other way to see the rest.
+    if (count < 2 || paused) return;
     const id = setTimeout(() => setTurn((t) => ({ turn: t.turn + 1, step: 1 })), SECONDS_EACH * 1000);
     return () => clearTimeout(id);
   }, [turn, count, paused]);
 
   if (!count) return null;
-
-  const arrow = (direction: 1 | -1) => (
-    <button
-      type="button"
-      aria-label={direction === 1 ? "Next announcement" : "Previous announcement"}
-      onClick={() => setTurn({ turn: turn + direction, step: direction })}
-      className={`rounded-full p-1.5 transition hover:bg-forest-950/15 ${direction === 1 ? "" : "rotate-180"}`}
-    >
-      <Icon name="arrow" className="h-4 w-4" />
-    </button>
-  );
 
   return (
     <aside
@@ -44,7 +32,7 @@ export function Announcements() {
       onPointerLeave={() => setPaused(false)}
       onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 text-forest-950"
+      className="relative border-b border-gold-500/40 bg-gradient-to-r from-forest-950 via-forest-900 to-forest-950 text-cream-100"
     >
       <div className="mx-auto flex max-w-[90rem] items-center gap-2 px-gutter">
         {/* They share one space, so the banner stays the same height. */}
@@ -56,21 +44,13 @@ export function Announcements() {
                 i === at(turn) ? (step ? "animate-slide-in" : "") : step && i === at(turn - step) ? "animate-slide-out motion-reduce:invisible" : "invisible"
               }`}
             >
-              <ArtIcon name="announcement" className="h-9 w-9 max-sm:hidden" />
               <p className="min-w-0 break-words leading-snug">
-                <strong className="mr-2 font-display text-xl max-sm:block max-sm:leading-6">{a.title}</strong>
+                <strong className="mr-2 font-display text-xl text-gold-300 max-sm:block max-sm:leading-6">{a.title}</strong>
                 <span className="text-sm font-medium max-sm:block max-sm:leading-tight">{a.details}</span>
               </p>
             </div>
           ))}
         </div>
-        {count > 1 && (
-          <div className="flex shrink-0 items-center text-xs font-semibold tabular-nums">
-            {arrow(-1)}
-            {at(turn) + 1} of {count}
-            {arrow(1)}
-          </div>
-        )}
       </div>
     </aside>
   );

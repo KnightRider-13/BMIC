@@ -1,12 +1,14 @@
-// Builds the Salaah Tracker backgrounds from the photo of Bosmont Masjid: the day
-// scene, a sunrise and an evening sky, a night scene with the minaret lit, a mask of
-// the open sky (so the sun and moon pass behind the minaret and buildings) and the moon.
-// Run from the project root: node scripts/prepare-tracker.mjs [--debug]
+// Builds the Salaah Tracker backgrounds from the two photos of Bosmont Masjid, by day and by
+// night: the day scene, a sunrise and an evening sky (the day photo under painted skies), the
+// night scene, a mask of the open sky in each photo (so the sun and moon pass behind the minaret
+// and buildings) and the moon.
+// Run from the project root: node scripts/prepare-tracker.mjs [--debug <file>]
 import fs from "node:fs";
 import sharp from "sharp";
 
-const SRC = "public/images/hero-palestine.webp";
-const OUT = "public/images/masjid-sky";
+const DAY = "originals/public-images/Bosmont Islamic School in Daylight.png";
+const NIGHT = "originals/public-images/BMIC School Under the Crescent Moon.png";
+const OUT = "public/images/tracker";
 const DEBUG = process.argv.includes("--debug");
 
 /** The photo's size. */
@@ -20,18 +22,26 @@ const MORE_SKY = 1500;
 
 const clamp = (v) => Math.max(0, Math.min(255, v));
 
-/** 1 where the photo shows open sky: flooded down from the top through blue sky and clouds. */
-function findSky(px) {
+/** How high the rooftops, the trees and the minaret's balcony reach in the photos, by column. */
+const roofline = (x) => (x < 255 ? 540 : x < 395 ? 0 : x < 680 ? 540 : x < 1060 ? 505 : 340);
+
+/** Open sky by day: blue, or whitish cloud above the rooftops. */
+const daySky = (r, g, b, x, y) =>
+  (b > 150 && b - r > 48 && b >= g) || (y < roofline(x) && r + g + b > 520 && b >= r - 6);
+
+/** Open sky by night: navy, and the clouds in it, which are bluer than the trees and the lit buildings
+ * and darker than the moonlit dome. */
+const nightSky = (r, g, b) => r < 90 && b >= 36 && b - r >= 26 && b - g >= 18;
+
+/** Stars and other specks, up to this many pixels, inside the sky are sky. */
+const SPECK = 90;
+
+/** 1 where the photo shows open sky: flooded down from the top through `isSky`. */
+function findSky(px, isSky) {
   const sky = new Uint8Array(PW * PH), stack = [];
   const open = (p) => {
     const x = p % PW, y = (p / PW) | 0;
-    const r = px[p * 3], g = px[p * 3 + 1], b = px[p * 3 + 2];
-    const blue = b > 150 && b - r > 48 && b >= g;
-    // Whitish cloud, above the rooflines and clear of the minaret (its dome, balcony and shaft).
-    const minaret = y < 145 ? x > 266 && x < 396 : x > 286 && x < 388;
-    const roofline = x > 1000 ? 440 : 470;
-    const cloud = y < roofline && r + g + b > 520 && b >= r - 6 && !minaret;
-    return y < 640 && (blue || cloud);
+    return y < 640 && isSky(px[p * 3], px[p * 3 + 1], px[p * 3 + 2], x, y);
   };
   const push = (p) => {
     if (!sky[p] && open(p)) {
@@ -47,7 +57,196 @@ function findSky(px) {
     if (p >= PW) push(p - PW);
     if (p < PW * (PH - 1)) push(p + PW);
   }
+  // Fill in the specks: small shapes with sky all round them.
+  const seen = new Uint8Array(PW * PH);
+  for (let start = 0; start < seen.length; start++) {
+    if (seen[start] || sky[start]) continue;
+    const shape = [start];
+    seen[start] = 1;
+    let edge = false;
+    for (let n = 0; n < shape.length && shape.length <= SPECK; n++) {
+      const p = shape[n], x = p % PW;
+      if (x === 0 || x === PW - 1 || p < PW || p >= PW * (PH - 1)) edge = true;
+      for (const q of [x > 0 ? p - 1 : -1, x < PW - 1 ? p + 1 : -1, p - PW, p + PW])
+        if (q >= 0 && q < PW * PH && !seen[q] && !sky[q]) {
+          seen[q] = 1;
+          shape.push(q);
+        }
+    }
+    if (!edge && shape.length <= SPECK) for (const p of shape) sky[p] = 1;
+  }
   return sky;
+}
+
+/**
+ * The photos cut the top of the minaret's dome off. Rounds it off above the photo, in `canvas`
+ * (`rows` high, the photo at the bottom), from the curve of the dome's sides in the top rows.
+ */
+function roundDome(px, sky, canvas, rows) {
+  const offset = rows - PH;
+  const span = (y) => {
+    let left = -1, right = -1;
+    for (let x = 270; x < 390; x++)
+      if (!sky[y * PW + x]) {
+        if (left < 0) left = x;
+        right = x;
+      }
+    return left < 0 ? null : { y, centre: (left + right) / 2, half: (right - left) / 2 };
+  };
+  // The dome is an ellipse: its widest row, and the row the photo cuts it at.
+  let widest = span(0);
+  for (let y = 1; y < 60; y++) {
+    const row = span(y);
+    if (row && row.half > widest.half) widest = row;
+  }
+  const top = span(2);
+  const a = widest.half, b = (widest.y - top.y) / Math.sqrt(1 - (top.half / a) ** 2);
+  for (let y = top.y - 1; y > widest.y - b; y--) {
+    const half = a * Math.sqrt(Math.max(0, 1 - ((widest.y - y) / b) ** 2));
+    if (half < 0.5) break;
+    const centre = top.centre;
+    for (let x = Math.floor(centre - half - 1); x <= Math.ceil(centre + half + 1); x++) {
+      const cover = Math.min(1, Math.max(0, half + 0.5 - Math.abs(x - centre)));
+      // The colour of the dome's top row, squeezed to this row's width.
+      const from = Math.round(centre + ((x - centre) * top.half) / half);
+      const o = ((y + offset) * W + x) * 3, p = (top.y * PW + from) * 3;
+      for (let k = 0; k < 3; k++) canvas[o + k] = canvas[o + k] * (1 - cover) + px[p + k] * cover;
+    }
+  }
+}
+
+/**
+ * The night photo is drawn a little differently: everything is about 2 pixels to the right, and its
+ * minaret leans a little more, up to 15 pixels to the right at the top. Moves it onto the day
+ * photo, so the two don't show double while one fades into the other. The minaret is moved by a
+ * straight slant, so that it stays straight.
+ */
+function alignToDay(night, day) {
+  const edges = (px) => {
+    const g = new Float32Array(PW * PH);
+    const grey = (p) => px[p * 3] + px[p * 3 + 1] + px[p * 3 + 2];
+    for (let y = 1; y < PH - 1; y++)
+      for (let x = 1; x < PW - 1; x++) {
+        const p = y * PW + x;
+        g[p] = Math.abs(grey(p + 1) - grey(p - 1)) + Math.abs(grey(p + PW) - grey(p - PW));
+      }
+    return g;
+  };
+  const a = edges(day), b = edges(night);
+  /** How far the night photo's [left, right) x [top, bottom) has moved, and how sure that is. */
+  const moved = (left, right, top, bottom, reach) => {
+    let best = -1, at = [0, 0];
+    for (let dy = -reach; dy <= reach; dy++)
+      for (let dx = -reach - 4; dx <= reach + 4; dx++) {
+        let sum = 0, aa = 0, bb = 0;
+        for (let y = top; y < bottom; y += 2)
+          for (let x = left; x < right; x += 2) {
+            const u = a[y * PW + x], v = b[(y + dy) * PW + x + dx];
+            sum += u * v;
+            aa += u * u;
+            bb += v * v;
+          }
+        const score = sum / (Math.sqrt(aa * bb) + 1e-9);
+        if (score > best) {
+          best = score;
+          at = [dx, dy];
+        }
+      }
+    return { dx: at[0], dy: at[1], score: best };
+  };
+  const MINARET = [230, 430];
+
+  // Everything else: the usual move of the buildings, fences and trees.
+  const parts = [];
+  for (let y = 420; y < 880; y += 60)
+    for (let x = 60; x < PW - 60; x += 80) if (x < MINARET[0] - 40 || x > MINARET[1] + 40) parts.push(moved(x - 30, x + 30, y - 30, y + 30, 8));
+  const middle = (list) => list.sort((p, q) => p - q)[list.length >> 1];
+  const sure = parts.filter((p) => p.score > 0.5);
+  const usual = [middle(sure.map((p) => p.dx)), middle(sure.map((p) => p.dy))];
+
+  // The minaret: its move along its height, row by row, fitted with a straight line.
+  // The dome sits further right again: it is moved on its own, down to the narrow neck under it.
+  const DOME = 75;
+  const dome = moved(MINARET[0] + 10, MINARET[1] - 10, 4, 64, 4).dx;
+  const rows = [];
+  for (let y = DOME + 15; y < 620; y += 20) {
+    const m = moved(MINARET[0] + 10, MINARET[1] - 10, y - 10, y + 10, 4);
+    if (m.score > 0.45) rows.push({ y, dx: m.dx, weight: m.score });
+  }
+  let sw = 0, sy = 0, sx = 0, syy = 0, sxy = 0;
+  for (const { y, dx, weight } of rows) {
+    sw += weight;
+    sy += weight * y;
+    sx += weight * dx;
+    syy += weight * y * y;
+    sxy += weight * y * dx;
+  }
+  const slope = (sw * sxy - sy * sx) / (sw * syy - sy * sy);
+  const base = (sx - slope * sy) / sw;
+
+  const out = Buffer.alloc(night.length);
+  const sample = (x, y, k) => {
+    const x0 = Math.max(0, Math.min(PW - 2, Math.floor(x))), y0 = Math.max(0, Math.min(PH - 2, Math.floor(y)));
+    const u = Math.min(1, Math.max(0, x - x0)), v = Math.min(1, Math.max(0, y - y0));
+    const at = (xx, yy) => night[(yy * PW + xx) * 3 + k];
+    return (at(x0, y0) * (1 - u) + at(x0 + 1, y0) * u) * (1 - v) + (at(x0, y0 + 1) * (1 - u) + at(x0 + 1, y0 + 1) * u) * v;
+  };
+  for (let y = 0; y < PH; y++) {
+    // Down to where the minaret meets the buildings, then the usual move.
+    const neck = Math.min(1, Math.max(0, (y - (DOME - 12)) / 24));
+    const lean = y < 640 ? dome + (base + slope * y - dome) * neck * neck * (3 - 2 * neck) : usual[0];
+    for (let x = 0; x < PW; x++) {
+      // The slant inside the minaret's columns, easing into the usual move either side of them.
+      const inside = Math.min(1, Math.max(0, Math.min(x - (MINARET[0] - 50), MINARET[1] + 50 - x) / 50));
+      const ease = inside * inside * (3 - 2 * inside);
+      const dx = usual[0] + (lean - usual[0]) * ease;
+      for (let k = 0; k < 3; k++) out[(y * PW + x) * 3 + k] = Math.round(sample(x + dx, y + usual[1], k));
+    }
+  }
+  console.log(`night photo moved by ${usual}, its dome by ${dome}, its minaret by ${(base + slope * DOME).toFixed(1)} at the top to ${(base + slope * 620).toFixed(1)} at the bottom`);
+  return out;
+}
+
+/** Paints over the photo's own crescent: the night scene's sky, smoothly, from the sky around it. */
+function removeCrescent(px) {
+  let x0 = PW, y0 = PH, x1 = 0, y1 = 0;
+  for (let y = 30; y < 200; y++)
+    for (let x = 1300; x < 1550; x++) {
+      const p = (y * PW + x) * 3;
+      if (px[p] + px[p + 1] + px[p + 2] > 330) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    }
+  // Its glow too.
+  const pad = 18;
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const at = (x, y, k) => px[(y * PW + x) * 3 + k];
+  for (let y = y0 + 1; y < y1; y++)
+    for (let x = x0 + 1; x < x1; x++) {
+      const u = (x - x0) / (x1 - x0), v = (y - y0) / (y1 - y0);
+      for (let k = 0; k < 3; k++) {
+        const edges = (1 - v) * at(x, y0, k) + v * at(x, y1, k) + (1 - u) * at(x0, y, k) + u * at(x1, y, k);
+        const corners = (1 - u) * (1 - v) * at(x0, y0, k) + u * (1 - v) * at(x1, y0, k) + (1 - u) * v * at(x0, y1, k) + u * v * at(x1, y1, k);
+        px[(y * PW + x) * 3 + k] = Math.max(0, Math.min(255, edges - corners + (Math.random() - 0.5) * 2));
+      }
+    }
+  return [x0, y0, x1, y1];
+}
+
+/** Stars in the sky added above a night photo, as faint and as many as the photo's own. */
+function addStars(canvas, rows) {
+  const above = rows - PH;
+  for (let i = 0; i < above * 0.5; i++) {
+    const x = Math.floor(Math.random() * W), y = Math.floor(Math.random() * above);
+    const v = 0.35 + Math.random() ** 3 * 0.65;
+    for (let k = 0; k < 3; k++) {
+      const o = (y * W + x) * 3 + k;
+      canvas[o] = canvas[o] + (235 - canvas[o]) * v;
+    }
+  }
 }
 
 /** The sky's colour in each column near the top of the photo, where there is sky. */
@@ -85,6 +284,8 @@ function topSkyColours(px, sky) {
 function extend(px, top, rows, sky) {
   const out = new Float32Array(W * rows * 3);
   const offset = rows - PH;
+  // Each column starts as the photo's own sky above it, and evens out higher up, so they don't streak.
+  const even = [0, 1, 2].map((k) => top.filter((_, i) => i % 3 === k).reduce((a, b) => a + b, 0) / W);
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < W; x++) {
       const o = (y * W + x) * 3;
@@ -97,8 +298,8 @@ function extend(px, top, rows, sky) {
         const up = offset - y;
         const dark = 0.45 + 0.55 * Math.exp(-up / 900);
         const grain = Math.random() - 0.5;
-        // Blend into the photo's own top rows over the first 40 rows.
-        for (let k = 0; k < 3; k++) out[o + k] = top[x * 3 + k] * dark + grain;
+        const t = 1 - Math.exp(-up / 160);
+        for (let k = 0; k < 3; k++) out[o + k] = (top[x * 3 + k] * (1 - t) + even[k] * t) * dark + grain;
       }
     }
   // Soften the seam where the added sky meets the photo (sky only).
@@ -173,41 +374,65 @@ async function moon() {
   await sharp(buf, { raw: { width: N, height: N, channels: 4 } }).webp({ quality: 92 }).toFile(`${OUT}/moon.webp`);
 }
 
-/** The minaret's windows and the porch light, which glow at night. */
-const lit = (x, y) =>
-  (x > 300 && x < 378 && y > 360 && y < 630 ? 1 : 0) + (x > 268 && x < 392 && y > 100 && y < 140 ? 0.5 : 0);
-
-(async () => {
-  fs.mkdirSync(OUT, { recursive: true });
-  const px = await sharp(SRC).removeAlpha().resize(PW, PH).raw().toBuffer();
-  const skyBits = findSky(px);
-  const skyMask = await sharp(Buffer.from(skyBits.map((s) => s * 255)), { raw: { width: PW, height: PH, channels: 1 } })
+/** A photo as raw pixels, and where it shows open sky. */
+async function load(file, isSky) {
+  const px = await sharp(file).removeAlpha().resize(PW, PH).raw().toBuffer();
+  const bits = findSky(px, isSky);
+  const mask = await sharp(Buffer.from(bits.map((s) => s * 255)), { raw: { width: PW, height: PH, channels: 1 } })
     .blur(0.8)
     .extractChannel(0)
     .raw()
     .toBuffer();
+  return { px, bits, mask };
+}
 
+/** The open sky in the frame, so the sun and moon can pass behind the minaret and buildings. */
+const skyAlpha = (mask) => {
+  const alpha = Buffer.alloc(W * H * 4, 255);
+  for (let p = 0; p < PW * PH; p++) alpha[(p + HEAD * W) * 4 + 3] = mask[p];
+  return alpha;
+};
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const day = await load(DAY, daySky);
+  const nightPx = alignToDay(await sharp(NIGHT).removeAlpha().resize(PW, PH).raw().toBuffer(), day.px);
+  const crescent = removeCrescent(nightPx);
+  const nightBits = findSky(nightPx, nightSky);
+  const night = {
+    px: nightPx,
+    bits: nightBits,
+    mask: await sharp(Buffer.from(nightBits.map((s) => s * 255)), { raw: { width: PW, height: PH, channels: 1 } })
+      .blur(0.8)
+      .extractChannel(0)
+      .raw()
+      .toBuffer(),
+  };
   const rows = HEAD + MORE_SKY + PH;
-  const top = topSkyColours(px, skyBits);
 
   if (DEBUG) {
-    const frame = extend(px, top, H, skyBits);
-    for (let p = 0; p < PW * PH; p++)
-      if (skyBits[p]) {
-        const o = (p + HEAD * W) * 3;
-        frame[o] = frame[o] * 0.5 + 255 * 0.5;
-      }
-    await sharp(Buffer.from(Uint8ClampedArray.from(frame, clamp)), { raw: { width: W, height: H, channels: 3 } })
-      .png()
-      .toFile(process.argv[process.argv.indexOf("--debug") + 1] ?? "tracker-debug.png");
-    console.log("debug frame written");
+    const out = process.argv[process.argv.indexOf("--debug") + 1] ?? "tracker-debug.png";
+    for (const [name, scene] of [["day", day], ["night", night]]) {
+      const frame = extend(scene.px, topSkyColours(scene.px, scene.bits), H, scene.bits);
+      roundDome(scene.px, scene.bits, frame, H);
+      for (let p = 0; p < PW * PH; p++)
+        if (scene.bits[p]) {
+          const o = (p + HEAD * W) * 3;
+          frame[o] = frame[o] * 0.4 + 255 * 0.6;
+        }
+      await sharp(Buffer.from(Uint8ClampedArray.from(frame, clamp)), { raw: { width: W, height: H, channels: 3 } })
+        .png()
+        .toFile(out.replace(/(\.png)?$/, `-${name}.png`));
+    }
+    console.log("debug frames written; the crescent was at", crescent);
     return;
   }
 
   // Day: the photo as it is, with clear sky above.
-  const day = extend(px, top, rows, skyBits);
+  const dayScene = extend(day.px, topSkyColours(day.px, day.bits), rows, day.bits);
+  roundDome(day.px, day.bits, dayScene, rows);
 
-  // Sunrise and evening: warm skies, the glow low on the left (east) or the right (west).
+  // Sunrise and evening: the day photo under warm skies, the glow low on the left (east) or the right (west).
   const warmStops = [
     [0, [18, 26, 58]],
     [0.45, [62, 66, 116]],
@@ -215,35 +440,26 @@ const lit = (x, y) =>
     [1, [250, 178, 112]],
   ];
   const warmGrade = (r, g, b) => [r * 0.74 + 12, g * 0.6 + 4, b * 0.52 + 6];
-  const sunrise = compose(px, skyMask, paintSky(rows, warmStops, { x: 0.12, colour: [255, 150, 70], strength: 0.55 }), rows, warmGrade);
-  const evening = compose(px, skyMask, paintSky(rows, warmStops, { x: 0.9, colour: [255, 120, 60], strength: 0.6 }), rows, warmGrade);
+  const warm = (glow) => {
+    const scene = compose(day.px, day.mask, paintSky(rows, warmStops, glow), rows, warmGrade);
+    roundDome(day.px.map((v, i) => warmGrade(...[0, 1, 2].map((k) => day.px[i - (i % 3) + k]))[i % 3]), day.bits, scene, rows);
+    return scene;
+  };
+  const sunrise = warm({ x: 0.12, colour: [255, 150, 70], strength: 0.55 });
+  const evening = warm({ x: 0.9, colour: [255, 120, 60], strength: 0.6 });
 
-  // Night: deep navy sky with stars, the buildings dimmed, the minaret lit.
-  const nightSky = paintSky(rows, [[0, [3, 6, 16]], [0.6, [10, 18, 40]], [1, [26, 38, 70]]]);
-  for (let i = 0; i < 900; i++) {
-    const x = Math.floor(Math.random() * W), y = Math.floor(Math.random() * (rows - PH + 560));
-    const v = 120 + Math.random() * 135;
-    for (let k = 0; k < 3; k++) nightSky[(y * W + x) * 3 + k] = v;
-  }
-  const night = compose(px, skyMask, nightSky, rows, (r, g, b, x, y) => {
-    // Only the amber window panes glow, not the concrete between them.
-    const glow = lit(x, y) * Math.min(1, Math.max(0, (r - b - 10) / 40));
-    const base = [r * 0.13 + 4, g * 0.18 + 8, b * 0.32 + 20];
-    if (!glow) return base;
-    const warm = [Math.min(255, r * 0.9 + 30), g * 0.62 + 10, b * 0.3];
-    return base.map((v, k) => v * (1 - glow * 0.6) + warm[k] * glow * 0.6);
-  });
-
-  // The open sky in the frame, so the sun and moon can pass behind the minaret and buildings.
-  const alpha = Buffer.alloc(W * H * 4, 255);
-  for (let p = 0; p < PW * PH; p++) alpha[(p + HEAD * W) * 4 + 3] = skyMask[p];
+  // Night: the night photo as it is, with starry sky above.
+  const nightScene = extend(night.px, topSkyColours(night.px, night.bits), rows, night.bits);
+  addStars(nightScene, rows);
+  roundDome(night.px, night.bits, nightScene, rows);
 
   await Promise.all([
-    save(day, rows, "day"),
+    save(dayScene, rows, "day"),
     save(sunrise, rows, "sunrise"),
     save(evening, rows, "evening"),
-    save(night, rows, "night"),
-    save(alpha, H, "sky-mask", 4),
+    save(nightScene, rows, "night"),
+    save(skyAlpha(day.mask), H, "sky-mask", 4),
+    save(skyAlpha(night.mask), H, "sky-mask-night", 4),
     moon(),
   ]);
   console.log(`Tracker images written to ${OUT} (${W} x ${rows}; the frame is the bottom ${H} rows)`);

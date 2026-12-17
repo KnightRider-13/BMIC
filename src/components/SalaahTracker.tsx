@@ -8,7 +8,7 @@ import { moonPhase, sunDay } from "@/lib/sun";
 import { SalaahBoard } from "./SalaahBoard";
 
 /*
- * The scene is the photo of Bosmont Masjid (see scripts/prepare-tracker.mjs), in a frame of
+ * The scene is the photos of Bosmont Masjid by day and by night (see scripts/prepare-tracker.mjs), in a frame of
  * FRAME_W x FRAME_H with more sky above it for tall screens. The sun travels an arc over the
  * masjid, rising from behind the minaret.
  */
@@ -106,7 +106,7 @@ export function SalaahTracker({ timetable }: { timetable: Timetable }) {
               {layers.map((layer) => (
                 <Image
                   key={layer.src}
-                  src={`/images/masjid-sky/${layer.src}.webp`}
+                  src={`/images/tracker/${layer.src}.webp`}
                   alt=""
                   fill
                   loading="eager"
@@ -197,13 +197,24 @@ function Spot({
   );
 }
 
-/** Light added onto the photo. `behind` keeps it to the sky, behind the minaret and buildings. */
-function SkyLight({ behind = false, opacity, children }: { behind?: boolean; opacity: number; children: React.ReactNode }) {
+/**
+ * Light added onto the photo. `behind` keeps it to the sky, behind the minaret and buildings, of
+ * the day photo or, for the moon, of the night photo, whose minaret stands a little to the right.
+ */
+function SkyLight({
+  behind,
+  opacity,
+  children,
+}: {
+  behind?: "day" | "night";
+  opacity: number;
+  children: React.ReactNode;
+}) {
   return (
     <svg
       viewBox={`0 0 ${FRAME_W} ${FRAME_H}`}
       aria-hidden="true"
-      className={`tracker-svg tracker-light${behind ? " sky-mask" : ""}`}
+      className={`tracker-svg tracker-light${behind ? ` sky-mask sky-mask-${behind}` : ""}`}
       style={{ opacity }}
     >
       {children}
@@ -230,7 +241,7 @@ function Sun({ x, y, altitude, opacity }: Body & { altitude: number }) {
         </radialGradient>
         <circle cx={x} cy={y} r="420" fill="url(#sun-haze)" />
       </SkyLight>
-      <SkyLight behind opacity={opacity}>
+      <SkyLight behind="day" opacity={opacity}>
         <radialGradient id="sun-corona">
           <stop offset="0" stopColor={disc} />
           <stop offset="0.2" stopColor={disc} stopOpacity="0.75" />
@@ -258,7 +269,7 @@ function Moon({ x, y, phase: age, opacity }: Body & { phase: number }) {
   const brightness = 0.35 + phase * 1.3;
 
   return (
-    <SkyLight behind opacity={opacity}>
+    <SkyLight behind="night" opacity={opacity}>
       <defs>
         <radialGradient id="moon-glow">
           <stop offset="0.12" stopColor="#cfdcff" stopOpacity={0.4 * brightness} />
@@ -274,9 +285,9 @@ function Moon({ x, y, phase: age, opacity }: Body & { phase: number }) {
       </defs>
       <g transform={`translate(${x} ${y})`}>
         <circle r="180" fill="url(#moon-glow)" />
-        <image href="/images/masjid-sky/moon.webp" x={-r} y={-r} width={2 * r} height={2 * r} opacity="0.12" />
+        <image href="/images/tracker/moon.webp" x={-r} y={-r} width={2 * r} height={2 * r} opacity="0.12" />
         <image
-          href="/images/masjid-sky/moon.webp"
+          href="/images/tracker/moon.webp"
           x={-r}
           y={-r}
           width={2 * r}

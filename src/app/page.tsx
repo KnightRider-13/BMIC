@@ -16,7 +16,7 @@ export default function Home() {
         {/* The photo of the masjid with more sky above it, so that the whole minaret shows. */}
         <Image
           className="hero-photo"
-          src="/images/masjid-sky/day.webp"
+          src="/images/tracker/day.webp"
           alt=""
           width={1675}
           height={2699}

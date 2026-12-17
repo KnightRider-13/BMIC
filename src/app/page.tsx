@@ -85,7 +85,6 @@ export default function Home() {
               <div className="kicker">Daily reminder</div>
               <h2>Today&apos;s verse &amp; hadith</h2>
             </div>
-            <p className="sub">A verse of the Qur&apos;an and a hadith for each day, the same for everyone in our community.</p>
           </div>
           <DailyReminder />
         </Reveal>

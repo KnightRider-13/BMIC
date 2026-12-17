@@ -32,7 +32,6 @@ export function SiteFooter() {
             <Link href="/#donate">Donations</Link>
             <Link href="/#announcements">Announcements</Link>
             <ContactLink>Contact</ContactLink>
-            <span>Funeral Services (future)</span>
           </div>
         </div>
         <div>
@@ -43,7 +42,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              📍 68 Langeberg Ave, Bosmont, Johannesburg, 2093
+              📍 68 Langeberg Ave, Bosmont
             </a>
             <a href={`mailto:${org.email}`}>
               ✉ {org.email.split("@")[0]}@<wbr />

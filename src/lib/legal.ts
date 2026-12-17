@@ -5,7 +5,7 @@ import { org } from "./site";
 
 export type LegalPage = { title: string; text: string };
 
-export const legalDate = "Last updated 14 December 2026";
+export const legalDate = "Last updated 17 December 2026";
 
 export const privacy: LegalPage = {
   title: "Privacy Policy",
@@ -136,7 +136,7 @@ Users must use the website lawfully and responsibly. Users may not use it for un
 This website provides information about the Masjid, including salaah times, services, Madrassah and education, community outreach, events, announcements and donations, for general information and community benefit. Its religious, educational and community content, including the zakaat calculator, is not legal, financial, medical or other professional advice. For specific matters, please consult a qualified professional or the Masjid committee.
 
 # 5. Salaah Times
-Salaah times on this website are a guide only. Unless the Masjid has set its own times, they are start times for Johannesburg from salaahtimes.co.za or calculated by the website. Times may vary. Please confirm jamaat, Jumu'ah and Ramadaan times with the Masjid's notice board or announcements. To the extent permitted by law, the Organisation is not liable for reliance on the times displayed here.
+Salaah times on this website are a guide only. Unless the Masjid has set its own times, they are general start times for the Johannesburg area, provided by salaahtimes.co.za. Islamic dates follow South Africa's moon-sighting calendar, also from salaahtimes.co.za, and Islamic occasions are from ummahapi.com. The positions of the sun and moon in the Salaah Tracker are calculated by the website. Times may vary. Please confirm jamaat, Jumu'ah and Ramadaan times with the Masjid's notice board or announcements. To the extent permitted by law, the Organisation is not liable for reliance on the times displayed here.
 
 # 6. Religious Activities and Masjid Services
 Activities may include congregational Salaah, Jumu'ah, lectures, Qur'an study, dhikr, religious gatherings, community outreach and educational programmes. Participants must behave respectfully and observe reasonable rules concerning use of premises, conduct, safety, facilities and respect for worshippers and educators. The Organisation may regulate access where reasonably necessary for safety, security, administration or preservation of the religious environment, subject to applicable law.

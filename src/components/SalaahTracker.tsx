@@ -89,7 +89,8 @@ export function SalaahTracker({ timetable }: { timetable: Timetable }) {
     { src: "sunrise", opacity: 1 },
     { src: "evening", opacity: time > (times.sunrise + times.sunset) / 2 ? 1 : 0 },
     { src: "day", opacity: fade(3, 16, altitude) },
-    { src: "night", opacity: fade(-3, -12, altitude) },
+    // Night comes in from sunset and is whole by the time the sun is 8 degrees down.
+    { src: "night", opacity: fade(-1, -8, altitude) },
   ];
 
   return (
@@ -137,7 +138,7 @@ export function SalaahTracker({ timetable }: { timetable: Timetable }) {
           </div>
 
           <p className="tracker-note">
-            General start times for {salaahSettings.place} from salaahtimes.co.za. Our masjid&apos;s times may differ.
+            General start times for the {salaahSettings.place} area. Our masjid&apos;s times may differ.
           </p>
 
           {/* Phones have a tall sky, with room for what matters most. */}

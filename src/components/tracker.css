@@ -197,7 +197,6 @@
 @media (min-width: 1024px) {
   .tracker-section {
     height: calc(100svh - var(--header-h));
-    min-height: 560px;
     padding: 10px 16px 14px;
   }
   .tracker {
@@ -206,6 +205,13 @@
     --panel: clamp(18rem, 24.5cqw, 25rem);
     --scene: calc(100cqw - var(--panel) - 1rem);
     --w: max(var(--scene), min(var(--scene) * 1.36, 100cqh * 1.397));
+  }
+  /*
+   * On short, wide screens the picture is taller than the space: its street goes below the bottom
+   * edge rather than the top of the sun's arc (23% down the frame) going off the top.
+   */
+  .tracker-picture {
+    bottom: min(0px, calc(100cqh - 56px - var(--w) * 0.5487));
   }
   .tracker-scene {
     position: absolute;

@@ -1,7 +1,11 @@
 import daily from "@/lib/daily.json";
 
-/** Steps through a list in a mixed order, using every item before any repeats. */
-const pick = <T,>(list: T[], day: number) => list[(day * 97) % list.length];
+/**
+ * Steps through a list in a mixed order, using every item before any repeats. The KBW masjid's
+ * site has the same list and order, so this one is half the list's days behind it: the two never
+ * show the same verse or hadith on the same day.
+ */
+const pick = <T,>(list: T[], day: number) => list[((day + Math.floor(list.length / 2)) * 97) % list.length];
 
 /**
  * The verse and hadith for a date ("?date=2026-12-06"), the same for everyone that day.
